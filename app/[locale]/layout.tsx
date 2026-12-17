@@ -10,6 +10,11 @@ import { TricolorStrip } from "@/components/layout/tricolor-strip";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
+// Only en, hi and te exist. Anything else is unmatched and gets the
+// server-rendered app/global-not-found.tsx (Next 16 cannot server-render a
+// segment not-found under a dynamic root layout).
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }

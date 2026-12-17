@@ -57,4 +57,7 @@ npx tsx scripts/fetch-schemes.ts
 - No invented schemes: every scheme has a working myscheme.gov.in URL.
 - TDD for logic (loaders, guards, file validator, validation engine).
 - Commit after every completed task.
+- Every dynamic route segment exports `dynamicParams = false` plus `generateStaticParams`; never call `notFound()` for unknown slugs (Next 16 cannot server-render it under `app/[locale]`). Unknown URLs reach `app/global-not-found.tsx`.
+- cacheComponents stays off (see docs/spec-changes.md, P1 decisions).
+- Locale routing: Next 16 uses `proxy.ts` (not middleware.ts). next-intl reads the locale via `next/root-params`.
 - use context7 for library docs (Next.js, Tailwind, shadcn/ui, pdf.js, tesseract.js, Playwright).

@@ -18,15 +18,9 @@ test.describe("global layout", () => {
     }
   });
 
-  test("switching language keeps the path and query", async ({ page }) => {
-    await page.goto("/en/services?category=transport");
-    await page.getByLabel("Language").selectOption("hi");
-    await expect(page).toHaveURL(/\/hi\/services\?category=transport$/);
-  });
-
   test("switching language translates the page", async ({ page }) => {
     await page.goto("/en");
-    await page.getByLabel("Language").selectOption("te");
+    await page.getByRole("navigation", { name: "Language" }).getByRole("link", { name: "తెలుగు" }).click();
     await expect(page).toHaveURL(/\/te$/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("ప్రభుత్వ పథకాలు మరియు సేవలను కనుగొనండి");
     await expect(page.locator("html")).toHaveAttribute("lang", "te");

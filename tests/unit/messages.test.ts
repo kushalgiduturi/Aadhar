@@ -49,3 +49,19 @@ describe("message dictionaries", () => {
     );
   });
 });
+
+describe("translation wording fixes from review", () => {
+  it("uses a meaningful breadcrumb label instead of a transliteration", () => {
+    expect(hi.breadcrumbs.label).toBe("नेविगेशन पथ");
+    expect(te.breadcrumbs.label).toBe("నావిగేషన్ మార్గం");
+  });
+
+  it("uses 'content' rather than 'subject' in the Telugu skip link", () => {
+    expect(te.common.skipToContent).toBe("ప్రధాన కంటెంట్‌కు వెళ్లండి");
+  });
+
+  it("uses clear Hindi for reduced motion and simulated checks", () => {
+    expect(hi.footer.accessibilityText).toContain("कम एनिमेशन सेटिंग");
+    expect(hi.footer.disclaimerText).toContain("जाँच केवल सिम्युलेटेड (नकली) हैं");
+  });
+});
