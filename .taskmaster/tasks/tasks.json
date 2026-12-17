@@ -1,0 +1,273 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": 1,
+        "title": "[P0] Sources, PRD, CLAUDE.md, design system",
+        "description": "Read spec/images, write PRD, tasks, CLAUDE.md, docs/design-system.md, spec-changes.md",
+        "details": "Read spec/images, write PRD, tasks, CLAUDE.md, docs/design-system.md, spec-changes.md",
+        "testStrategy": "",
+        "priority": "high",
+        "status": "done",
+        "dependencies": [],
+        "subtasks": []
+      },
+      {
+        "id": 2,
+        "title": "[P1] Scaffold Next.js app",
+        "description": "create-next-app (TS strict, Tailwind, App Router), shadcn/ui, lucide, Vitest, Playwright, ESLint, scripts",
+        "details": "create-next-app (TS strict, Tailwind, App Router), shadcn/ui, lucide, Vitest, Playwright, ESLint, scripts",
+        "testStrategy": "",
+        "priority": "high",
+        "status": "pending",
+        "dependencies": [
+          1
+        ],
+        "subtasks": []
+      },
+      {
+        "id": 3,
+        "title": "[P1] i18n setup",
+        "description": "next-intl with en/hi/te, [locale] routing, middleware redirect, dictionaries for nav/headings/buttons, Noto fonts per script, lang attr",
+        "details": "next-intl with en/hi/te, [locale] routing, middleware redirect, dictionaries for nav/headings/buttons, Noto fonts per script, lang attr",
+        "testStrategy": "",
+        "priority": "high",
+        "status": "pending",
+        "dependencies": [
+          2
+        ],
+        "subtasks": []
+      },
+      {
+        "id": 4,
+        "title": "[P1] Global layout",
+        "description": "Tricolor strip, header with own logo + language switcher, notice banner, breadcrumbs component, footer, external link component",
+        "details": "Tricolor strip, header with own logo + language switcher, notice banner, breadcrumbs component, footer, external link component",
+        "testStrategy": "",
+        "priority": "high",
+        "status": "pending",
+        "dependencies": [
+          3
+        ],
+        "subtasks": []
+      },
+      {
+        "id": 5,
+        "title": "[P2] Scheme data gathering",
+        "description": "scripts/fetch-schemes.ts + manual WebFetch fallback; 7 states/UTs + central, 10 real schemes each, live counts, fetchedAt; verify TN list, log replacements",
+        "details": "scripts/fetch-schemes.ts + manual WebFetch fallback; 7 states/UTs + central, 10 real schemes each, live counts, fetchedAt; verify TN list, log replacements",
+        "testStrategy": "",
+        "priority": "high",
+        "status": "pending",
+        "dependencies": [
+          1
+        ],
+        "subtasks": []
+      },
+      {
+        "id": 6,
+        "title": "[P2] Scheme data zod tests (TDD)",
+        "description": "zod schema + loaders in lib/data; tests: exactly 10, no dup titles, https myscheme URLs, counts present",
+        "details": "zod schema + loaders in lib/data; tests: exactly 10, no dup titles, https myscheme URLs, counts present",
+        "testStrategy": "",
+        "priority": "high",
+        "status": "pending",
+        "dependencies": [
+          5
+        ],
+        "subtasks": []
+      },
+      {
+        "id": 7,
+        "title": "[P2] Schemes screens",
+        "description": "/schemes metric banner + segmented toggle + 7 state cards; /schemes/state/[slug]; /schemes/central; tag filter chips",
+        "details": "/schemes metric banner + segmented toggle + 7 state cards; /schemes/state/[slug]; /schemes/central; tag filter chips",
+        "testStrategy": "",
+        "priority": "high",
+        "status": "pending",
+        "dependencies": [
+          4,
+          6
+        ],
+        "subtasks": []
+      },
+      {
+        "id": 8,
+        "title": "[P3] Services data + pill bar",
+        "description": "15 categories in order, accessible horizontal scroll pill bar with arrows and roving focus, ?category param",
+        "details": "15 categories in order, accessible horizontal scroll pill bar with arrows and roving focus, ?category param",
+        "testStrategy": "",
+        "priority": "high",
+        "status": "pending",
+        "dependencies": [
+          4
+        ],
+        "subtasks": []
+      },
+      {
+        "id": 9,
+        "title": "[P3] Service grids",
+        "description": "Utility 17 cards in order, only Aadhaar enabled; 14 categories x 3 Coming Soon cards; disabled semantics + tooltips",
+        "details": "Utility 17 cards in order, only Aadhaar enabled; 14 categories x 3 Coming Soon cards; disabled semantics + tooltips",
+        "testStrategy": "",
+        "priority": "high",
+        "status": "pending",
+        "dependencies": [
+          8
+        ],
+        "subtasks": []
+      },
+      {
+        "id": 10,
+        "title": "[P4] Aadhaar services menu",
+        "description": "5 groups / 24 items, Update Services highlighted, only Update Address active, official UIDAI link icons, biometrics note",
+        "details": "5 groups / 24 items, Update Services highlighted, only Update Address active, official UIDAI link icons, biometrics note",
+        "testStrategy": "",
+        "priority": "high",
+        "status": "pending",
+        "dependencies": [
+          4
+        ],
+        "subtasks": []
+      },
+      {
+        "id": 11,
+        "title": "[P5] Update Address page",
+        "description": "Verify fee/SLA and PoA list on uidai.gov.in; badges, 2 options, PoA accordion",
+        "details": "Verify fee/SLA and PoA list on uidai.gov.in; badges, 2 options, PoA accordion",
+        "testStrategy": "",
+        "priority": "high",
+        "status": "pending",
+        "dependencies": [
+          10
+        ],
+        "subtasks": []
+      },
+      {
+        "id": 12,
+        "title": "[P5] File validator (TDD)",
+        "description": "MIME + magic bytes, 5MB cap, extension allowlist; reject docx, renamed exe, oversize",
+        "details": "MIME + magic bytes, 5MB cap, extension allowlist; reject docx, renamed exe, oversize",
+        "testStrategy": "",
+        "priority": "high",
+        "status": "pending",
+        "dependencies": [
+          1
+        ],
+        "subtasks": []
+      },
+      {
+        "id": 13,
+        "title": "[P5] Validation engine (TDD)",
+        "description": "8 checks as pure functions with fixtures in tests/fixtures; every failure branch tested",
+        "details": "8 checks as pure functions with fixtures in tests/fixtures; every failure branch tested",
+        "testStrategy": "",
+        "priority": "high",
+        "status": "pending",
+        "dependencies": [
+          12
+        ],
+        "subtasks": []
+      },
+      {
+        "id": 14,
+        "title": "[P5] Self-host pdf.js and tesseract assets",
+        "description": "Worker, wasm, eng+hin traineddata in /public, lazy loaders, Web Worker OCR",
+        "details": "Worker, wasm, eng+hin traineddata in /public, lazy loaders, Web Worker OCR",
+        "testStrategy": "",
+        "priority": "high",
+        "status": "pending",
+        "dependencies": [
+          13
+        ],
+        "subtasks": []
+      },
+      {
+        "id": 15,
+        "title": "[P5] Upload stepper + results UI",
+        "description": "Details step (name + doc type), dropzone + preview + delete, staged progress, FAIL/PASS states, Re-upload reset, hi/te strings",
+        "details": "Details step (name + doc type), dropzone + preview + delete, staged progress, FAIL/PASS states, Re-upload reset, hi/te strings",
+        "testStrategy": "",
+        "priority": "high",
+        "status": "pending",
+        "dependencies": [
+          11,
+          14
+        ],
+        "subtasks": []
+      },
+      {
+        "id": 16,
+        "title": "[P6] Global search",
+        "description": "Fuse.js index over schemes, services, categories; grouped results on landing",
+        "details": "Fuse.js index over schemes, services, categories; grouped results on landing",
+        "testStrategy": "",
+        "priority": "high",
+        "status": "pending",
+        "dependencies": [
+          7,
+          9
+        ],
+        "subtasks": []
+      },
+      {
+        "id": 17,
+        "title": "[P6] Accessibility pass",
+        "description": "Keyboard, focus, contrast, reduced motion, axe on all routes",
+        "details": "Keyboard, focus, contrast, reduced motion, axe on all routes",
+        "testStrategy": "",
+        "priority": "high",
+        "status": "pending",
+        "dependencies": [
+          15,
+          16
+        ],
+        "subtasks": []
+      },
+      {
+        "id": 18,
+        "title": "[P6] Security headers + review",
+        "description": "Strict CSP, XFO DENY, Referrer-Policy, Permissions-Policy; security review",
+        "details": "Strict CSP, XFO DENY, Referrer-Policy, Permissions-Policy; security review",
+        "testStrategy": "",
+        "priority": "high",
+        "status": "pending",
+        "dependencies": [
+          15
+        ],
+        "subtasks": []
+      },
+      {
+        "id": 19,
+        "title": "[P7] Playwright acceptance suite",
+        "description": "Acceptance tests 1 to 9 from PROMPT section 8 at 4 viewports",
+        "details": "Acceptance tests 1 to 9 from PROMPT section 8 at 4 viewports",
+        "testStrategy": "",
+        "priority": "high",
+        "status": "pending",
+        "dependencies": [
+          17,
+          18
+        ],
+        "subtasks": []
+      },
+      {
+        "id": 20,
+        "title": "[P7] README + deploy",
+        "description": "Setup, run, test, deploy (Vercel or static export), limitations",
+        "details": "Setup, run, test, deploy (Vercel or static export), limitations",
+        "testStrategy": "",
+        "priority": "high",
+        "status": "pending",
+        "dependencies": [
+          19
+        ],
+        "subtasks": []
+      }
+    ],
+    "metadata": {
+      "created": "2026-12-18",
+      "description": "Citizen Services Portal"
+    }
+  }
+}

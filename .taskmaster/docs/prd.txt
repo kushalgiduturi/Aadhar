@@ -1,0 +1,53 @@
+PRD: Citizen Services Portal (Academic Prototype)
+
+OVERVIEW
+An academic prototype that simulates how an Indian citizen discovers government schemes and
+services, with one complete flow: Services > Utility & Bill Payments > Aadhaar > Update Services >
+Update Address > upload proof of address > simulated client-side validation > pass/fail result.
+Not an official site. No backend. Files never leave the browser.
+
+SOURCES
+docs/spec.md, reference/01..03, PROMPT.md Part B (authoritative where it differs from spec).
+
+ROUTE MAP (all under /[locale] where locale = en | hi | te; / redirects to /en)
+/                                           Landing: hero search + 2 primary cards
+/schemes                                    Metric banner, State/UT (default) vs Central toggle
+                                            State view: 7 cards (TN, KL, KA, AP, TG, PY, LD)
+/schemes/state/[slug]                       10 scheme cards + tag filter chips
+/schemes/central                            10 central scheme cards + tag filter chips
+/services                                   15-pill bar; ?category=<slug> (default utility-bill-payments)
+                                            Utility: 17 cards, only Aadhaar enabled
+                                            Others: 3 Coming Soon cards each
+/services/aadhaar                           5 UIDAI groups, 24 items, only Update Address enabled
+/services/aadhaar/update-address            Fee + SLA badges, 2 options, PoA accordion
+/services/aadhaar/update-address/upload     Stepper: 1 Details, 2 Upload, 3 Result
+not-found                                   Localized 404 with link home
+
+GLOBAL LAYOUT
+Tricolor strip, header (own civic logo, title, language switcher EN/HI/TE), non-dismissible
+academic notice banner, breadcrumbs on inner pages, footer (3 reference portals, accessibility
+statement, disclaimer).
+
+DATA
+data/schemes/{tamil-nadu,kerala,karnataka,andhra-pradesh,telangana,puducherry,lakshadweep,central}.json
+Each: { fetchedAt, jurisdiction, liveCount, schemes[10]: {title, ministry, summary, tags[], url} }
+data/schemes/meta.json: { fetchedAt, total, state, central } with fallback 5272/4501/771.
+Validated with zod in unit tests: exactly 10 each, no duplicate titles, https myscheme URLs.
+scripts/fetch-schemes.ts gathers them; manual WebFetch fallback; never invent schemes.
+
+VALIDATION ENGINE (lib/validation, pure, client-only, deterministic)
+1 format (MIME + magic bytes, <=5MB, PDF not encrypted, <=5 pages)
+2 resolution/legibility (>=1240x1754 px; <150 DPI flagged "below 300 DPI"; Laplacian blur)
+3 text extraction (pdf.js text layer, else tesseract.js eng+hin in Web Worker)
+4 name match (normalized, Jaro-Winkler or token-set >= 0.85)
+5 address presence (6-digit PIN + address keywords)
+6 document type hint (keywords per type)
+7 recency (bank statement / utility bill <= 3 months)
+8 signature (heuristic; PDF sig field or ink-dense lower third)
+Each returns {id, passed, reason}. UI notes "Simulated validation, not an official UIDAI verification".
+
+NON-FUNCTIONAL
+WCAG 2.1 AA, responsive 360/768/1280/1920, strict CSP with self-hosted tesseract assets,
+X-Frame-Options DENY, Referrer-Policy, Permissions-Policy, no cookies, no analytics, no em dashes.
+
+ACCEPTANCE: PROMPT.md section 8, items 1 to 9, proven by Playwright.
