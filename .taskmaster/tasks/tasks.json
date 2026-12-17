@@ -19,12 +19,12 @@
         "details": "create-next-app (TS strict, Tailwind, App Router), shadcn/ui, lucide, Vitest, Playwright, ESLint, scripts",
         "testStrategy": "",
         "priority": "high",
-        "status": "in-progress",
+        "status": "done",
         "dependencies": [
           "1"
         ],
         "subtasks": [],
-        "updatedAt": "2026-12-17T20:54:04.001Z"
+        "updatedAt": "2026-12-17T21:06:50.152Z"
       },
       {
         "id": "3",
@@ -33,11 +33,12 @@
         "details": "next-intl with en/hi/te, [locale] routing, middleware redirect, dictionaries for nav/headings/buttons, Noto fonts per script, lang attr",
         "testStrategy": "",
         "priority": "high",
-        "status": "pending",
+        "status": "in-progress",
         "dependencies": [
           "2"
         ],
-        "subtasks": []
+        "subtasks": [],
+        "updatedAt": "2026-12-17T21:06:54.758Z"
       },
       {
         "id": "4",
@@ -268,9 +269,9 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-17T20:54:04.002Z",
+      "lastModified": "2026-12-17T21:06:54.758Z",
       "taskCount": 20,
-      "completedCount": 1,
+      "completedCount": 2,
       "tags": [
         "master"
       ]

@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "title": "Citizen Services Portal (Academic Prototype)",
+    "description": "An academic prototype for discovering government schemes and services. Not an official website."
+  },
+  "common": {
+    "skipToContent": "Skip to main content",
+    "newTab": "(opens in new tab)"
+  },
+  "nav": {
+    "home": "Home",
+    "schemes": "Schemes",
+    "services": "Services"
+  },
+  "header": {
+    "title": "Citizen Services Portal (Academic Prototype)",
+    "homeLink": "Go to home page",
+    "languageLabel": "Language"
+  },
+  "notice": {
+    "text": "Academic prototype. Not an official Government of India website. For real services use the official portals linked on each page."
+  },
+  "breadcrumbs": {
+    "label": "Breadcrumb",
+    "home": "Home"
+  },
+  "footer": {
+    "referenceHeading": "Official reference portals",
+    "indiaGov": "National Portal of India",
+    "myScheme": "myScheme",
+    "umang": "UMANG Services",
+    "accessibilityHeading": "Accessibility statement",
+    "accessibilityText": "This prototype aims to meet WCAG 2.1 level AA. It supports keyboard navigation, visible focus, screen readers and reduced motion settings.",
+    "disclaimerHeading": "Disclaimer",
+    "disclaimerText": "This site is a student project built for learning. It does not collect, store or send personal data, and it is not affiliated with any government body. Document checks on this site are simulated."
+  },
+  "landing": {
+    "heading": "Find government schemes and services"
+  },
+  "notFound": {
+    "heading": "Page not found",
+    "body": "The page you are looking for does not exist or has moved.",
+    "backHome": "Back to home"
+  }
+}
