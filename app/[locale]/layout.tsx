@@ -2,6 +2,11 @@ import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { fontVariables } from "@/app/fonts";
+import { NoticeBanner } from "@/components/layout/notice-banner";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
+import { SkipLink } from "@/components/layout/skip-link";
+import { TricolorStrip } from "@/components/layout/tricolor-strip";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
@@ -16,11 +21,22 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function LocaleLayout({ children }: LayoutProps<"/[locale]">) {
   const locale = await getLocale();
+  const common = await getTranslations("common");
+  const notice = await getTranslations("notice");
 
   return (
     <html lang={locale} className={`${fontVariables} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          <SkipLink label={common("skipToContent")} />
+          <TricolorStrip />
+          <SiteHeader />
+          <NoticeBanner text={notice("text")} />
+          <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
+            {children}
+          </main>
+          <SiteFooter />
+        </NextIntlClientProvider>
       </body>
     </html>
   );
