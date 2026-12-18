@@ -42,6 +42,32 @@
     "backHome": "होम पर वापस जाएँ"
   },
   "schemes": {
+    "heading": "सरकारी योजनाएँ",
+    "totalLabel": "कुल योजनाएँ",
+    "asOf": "{date} तक",
+    "approximate": "myScheme से अनुमानित संख्या",
+    "stateToggle": "राज्य / केंद्र शासित प्रदेश योजनाएँ",
+    "centralToggle": "केंद्रीय योजनाएँ",
+    "countBadge": "{count} योजनाएँ",
+    "cta": "विवरण देखें और आवेदन करें",
+    "filterLabel": "पात्रता के अनुसार छाँटें",
+    "allTags": "सभी",
+    "showing": "{total} में से {shown} योजनाएँ दिखाई जा रही हैं",
+    "borrowed": "{state} की योजना",
+    "englishNote": "योजनाओं का विवरण अंग्रेज़ी में है, जैसा myScheme पर प्रकाशित है।",
+    "centralHeading": "केंद्रीय योजनाएँ",
+    "stateHeading": "{state} की योजनाएँ",
+    "stateIntro": "myScheme पर {count} योजनाएँ सूचीबद्ध हैं। नीचे कुछ चुनी हुई योजनाएँ दी गई हैं।",
+    "sourceNote": "myScheme से {date} को लिया गया डेटा।",
+    "states": {
+      "tamil-nadu": "तमिलनाडु",
+      "kerala": "केरल",
+      "karnataka": "कर्नाटक",
+      "andhra-pradesh": "आंध्र प्रदेश",
+      "telangana": "तेलंगाना",
+      "puducherry": "पुडुचेरी",
+      "lakshadweep": "लक्षद्वीप"
+    },
     "tags": {
       "students": "छात्र",
       "women": "महिलाएँ",

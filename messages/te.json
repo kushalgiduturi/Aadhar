@@ -42,6 +42,32 @@
     "backHome": "హోమ్‌కు తిరిగి వెళ్లండి"
   },
   "schemes": {
+    "heading": "ప్రభుత్వ పథకాలు",
+    "totalLabel": "మొత్తం పథకాలు",
+    "asOf": "{date} నాటికి",
+    "approximate": "myScheme నుండి సుమారు సంఖ్యలు",
+    "stateToggle": "రాష్ట్ర / కేంద్రపాలిత ప్రాంత పథకాలు",
+    "centralToggle": "కేంద్ర పథకాలు",
+    "countBadge": "{count} పథకాలు",
+    "cta": "వివరాలు చూసి దరఖాస్తు చేయండి",
+    "filterLabel": "అర్హత ఆధారంగా వడపోత",
+    "allTags": "అన్నీ",
+    "showing": "{total} పథకాలలో {shown} చూపిస్తున్నాం",
+    "borrowed": "{state} పథకం",
+    "englishNote": "పథకాల వివరాలు myScheme లో ప్రచురించినట్లుగా ఆంగ్లంలో ఉన్నాయి.",
+    "centralHeading": "కేంద్ర పథకాలు",
+    "stateHeading": "{state} పథకాలు",
+    "stateIntro": "myScheme లో {count} పథకాలు ఉన్నాయి. ఎంపిక చేసిన కొన్ని క్రింద ఉన్నాయి.",
+    "sourceNote": "{date} న myScheme నుండి తీసుకున్న సమాచారం.",
+    "states": {
+      "tamil-nadu": "తమిళనాడు",
+      "kerala": "కేరళ",
+      "karnataka": "కర్ణాటక",
+      "andhra-pradesh": "ఆంధ్రప్రదేశ్",
+      "telangana": "తెలంగాణ",
+      "puducherry": "పుదుచ్చేరి",
+      "lakshadweep": "లక్షద్వీప్"
+    },
     "tags": {
       "students": "విద్యార్థులు",
       "women": "మహిళలు",

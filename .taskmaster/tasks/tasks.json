@@ -61,11 +61,12 @@
         "details": "scripts/fetch-schemes.ts + manual WebFetch fallback; 7 states/UTs + central, 10 real schemes each, live counts, fetchedAt; verify TN list, log replacements",
         "testStrategy": "",
         "priority": "high",
-        "status": "pending",
+        "status": "done",
         "dependencies": [
           "1"
         ],
-        "subtasks": []
+        "subtasks": [],
+        "updatedAt": "2026-12-18T03:55:19.416Z"
       },
       {
         "id": "6",
@@ -74,11 +75,12 @@
         "details": "zod schema + loaders in lib/data; tests: exactly 10, no dup titles, https myscheme URLs, counts present",
         "testStrategy": "",
         "priority": "high",
-        "status": "pending",
+        "status": "done",
         "dependencies": [
           "5"
         ],
-        "subtasks": []
+        "subtasks": [],
+        "updatedAt": "2026-12-18T03:27:30.008Z"
       },
       {
         "id": "7",
@@ -87,12 +89,13 @@
         "details": "/schemes metric banner + segmented toggle + 7 state cards; /schemes/state/[slug]; /schemes/central; tag filter chips",
         "testStrategy": "",
         "priority": "high",
-        "status": "pending",
+        "status": "in-progress",
         "dependencies": [
           "4",
           "6"
         ],
-        "subtasks": []
+        "subtasks": [],
+        "updatedAt": "2026-12-18T03:55:19.489Z"
       },
       {
         "id": "8",
@@ -270,9 +273,9 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-17T21:12:43.620Z",
+      "lastModified": "2026-12-18T03:55:19.490Z",
       "taskCount": 20,
-      "completedCount": 4,
+      "completedCount": 6,
       "tags": [
         "master"
       ]

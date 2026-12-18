@@ -42,6 +42,32 @@
     "backHome": "Back to home"
   },
   "schemes": {
+    "heading": "Government Schemes",
+    "totalLabel": "Total Schemes",
+    "asOf": "as of {date}",
+    "approximate": "Approximate counts from myScheme",
+    "stateToggle": "State / UT Schemes",
+    "centralToggle": "Central Schemes",
+    "countBadge": "{count} schemes",
+    "cta": "Check Details & Apply",
+    "filterLabel": "Filter by eligibility",
+    "allTags": "All",
+    "showing": "Showing {shown} of {total} schemes",
+    "borrowed": "{state} scheme",
+    "englishNote": "Scheme details are shown in English, as published on myScheme.",
+    "centralHeading": "Central Schemes",
+    "stateHeading": "{state} Schemes",
+    "stateIntro": "{count} schemes are listed on myScheme. A selection is shown below.",
+    "sourceNote": "Data from myScheme, read on {date}.",
+    "states": {
+      "tamil-nadu": "Tamil Nadu",
+      "kerala": "Kerala",
+      "karnataka": "Karnataka",
+      "andhra-pradesh": "Andhra Pradesh",
+      "telangana": "Telangana",
+      "puducherry": "Puducherry",
+      "lakshadweep": "Lakshadweep"
+    },
     "tags": {
       "students": "Students",
       "women": "Women",
