@@ -192,6 +192,14 @@ test.describe("Response header hygiene (security review)", () => {
     }
   });
 
+  test("L2: 404s under /api, /_vercel and non-static /_next carry the CSP and static headers", async ({ request }) => {
+    for (const url of ["/api/x", "/_vercel/x", "/_next/nope"]) {
+      const res = await request.get(url);
+      expect(res.status(), url).toBe(404);
+      expectStaticHeaders(res, url);
+      expectStrictCsp(res.headers()["content-security-policy"], url);
+    }
+  });
 });
 
 test.describe("No CSP violation while browsing", () => {

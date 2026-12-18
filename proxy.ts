@@ -55,9 +55,11 @@ export default function proxy(request: NextRequest) {
   return response;
 }
 
-// Everything except Next's own files and the real static files in public/ (/vendor/*, /favicon.ico).
+// Everything except Next's static assets, the dev HMR socket and the real static files in public/
+// (/vendor/*, /favicon.ico). /api/*, /_vercel/* and other /_next/* paths are matched on purpose: their
+// 404s must carry the CSP too (docs/security-review.md, L2).
 // Dotted URLs such as /en/schemes/state/goa.x or /en/nope.txt must still get the CSP and the
 // unknown-param guard, so the matcher does not skip "any path with a dot".
 export const config = {
-  matcher: ["/((?!api/|_next/|_vercel/|vendor/|favicon\\.ico).*)"],
+  matcher: ["/((?!_next/static/|_next/image|_next/webpack-hmr|vendor/|favicon\\.ico).*)"],
 };
