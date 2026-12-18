@@ -49,6 +49,7 @@
     "stateToggle": "राज्य / केंद्र शासित प्रदेश योजनाएँ",
     "centralToggle": "केंद्रीय योजनाएँ",
     "countBadge": "{count} योजनाएँ",
+    "countBadgeApprox": "लगभग {count} योजनाएँ",
     "cta": "विवरण देखें और आवेदन करें",
     "filterLabel": "पात्रता के अनुसार छाँटें",
     "allTags": "सभी",
@@ -58,6 +59,7 @@
     "centralHeading": "केंद्रीय योजनाएँ",
     "stateHeading": "{state} की योजनाएँ",
     "stateIntro": "myScheme पर {count} योजनाएँ सूचीबद्ध हैं। नीचे कुछ चुनी हुई योजनाएँ दी गई हैं।",
+    "stateIntroApprox": "myScheme पर लगभग {count} योजनाएँ सूचीबद्ध हैं। नीचे कुछ चुनी हुई योजनाएँ दी गई हैं।",
     "sourceNote": "myScheme से {date} को लिया गया डेटा।",
     "states": {
       "tamil-nadu": "तमिलनाडु",

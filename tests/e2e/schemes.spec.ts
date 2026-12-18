@@ -126,6 +126,20 @@ test.describe("schemes accessibility and layout", () => {
     });
   }
 
+  for (const width of [360, 1280]) {
+    test(`summaries are never cut off at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      for (const slug of STATE_SLUGS) {
+        await page.goto(`/en/schemes/state/${slug}`);
+        const clipped = await page
+          .locator('main article [data-part="summary"]')
+          .evaluateAll((els) => els.filter((e) => e.scrollHeight > e.clientHeight + 1).map((e) => e.textContent));
+        expect(clipped, slug).toEqual([]);
+        await expect(page.locator('main article [data-part="summary"]')).toHaveCount(10);
+      }
+    });
+  }
+
   test("no horizontal scroll at 360px, including the longest title", async ({ page }) => {
     const longest = puducherry.schemes.reduce((a, b) => (b.title.length > a.title.length ? b : a));
     await page.setViewportSize({ width: 360, height: 740 });

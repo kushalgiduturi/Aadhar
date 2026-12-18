@@ -5,6 +5,7 @@ import { PageShell } from "@/components/schemes/page-shell";
 import { SchemeList } from "@/components/schemes/scheme-list";
 import { SourceNotes } from "@/components/schemes/source-notes";
 import { getPathname } from "@/i18n/navigation";
+import { countKeys } from "@/lib/data/count-keys";
 import { getCentralSchemes } from "@/lib/data/schemes";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -33,7 +34,7 @@ export default async function CentralSchemesPage() {
       heading={t("centralHeading")}
       intro={
         <>
-          <p className="text-base text-ink">{t("stateIntro", { count: format.number(file.liveCount) })}</p>
+          <p className="text-base text-ink">{t(countKeys(file.countSource).intro, { count: format.number(file.liveCount) })}</p>
           <SourceNotes source={t("sourceNote", { date })} englishNote={locale === "en" ? undefined : t("englishNote")} />
         </>
       }

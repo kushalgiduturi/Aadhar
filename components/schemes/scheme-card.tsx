@@ -24,7 +24,7 @@ export function SchemeCard({ scheme, tagLabels, ctaLabel, newTabLabel, borrowedL
       <div lang={contentLang} className="flex flex-col gap-1">
         <h3 className="text-lg font-bold leading-snug break-words text-brand-900">{scheme.title}</h3>
         <p className="text-sm break-words text-ink-muted">{scheme.ministry}</p>
-        <p className="line-clamp-2 text-base text-ink">{scheme.summary}</p>
+        <p data-part="summary" className="text-base text-ink">{scheme.summary}</p>
       </div>
       <ul className="flex flex-wrap gap-1.5">
         {scheme.tags.map((tag) => (

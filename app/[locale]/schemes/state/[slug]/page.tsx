@@ -5,6 +5,7 @@ import { PageShell } from "@/components/schemes/page-shell";
 import { SchemeList } from "@/components/schemes/scheme-list";
 import { SourceNotes } from "@/components/schemes/source-notes";
 import { getPathname } from "@/i18n/navigation";
+import { countKeys } from "@/lib/data/count-keys";
 import { getStateSchemes, isStateSlug } from "@/lib/data/schemes";
 import { STATE_SLUGS, type StateSlug } from "@/lib/data/schemes-schema";
 
@@ -51,7 +52,7 @@ export default async function StateSchemesPage({ params }: PageProps<"/[locale]/
       heading={t("stateHeading", { state })}
       intro={
         <>
-          <p className="text-base text-ink">{t("stateIntro", { count: format.number(file.liveCount) })}</p>
+          <p className="text-base text-ink">{t(countKeys(file.countSource).intro, { count: format.number(file.liveCount) })}</p>
           <SourceNotes source={t("sourceNote", { date })} englishNote={locale === "en" ? undefined : t("englishNote")} />
         </>
       }

@@ -8,6 +8,7 @@ import { SourceNotes } from "@/components/schemes/source-notes";
 import { StateCard } from "@/components/schemes/state-card";
 import { ViewToggle } from "@/components/schemes/view-toggle";
 import { getPathname } from "@/i18n/navigation";
+import { countKeys } from "@/lib/data/count-keys";
 import { getAllStates, getCentralSchemes, getSchemeMeta } from "@/lib/data/schemes";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -32,7 +33,7 @@ export default async function SchemesPage() {
           <StateCard
             href={`/schemes/state/${f.jurisdiction}`}
             name={t(`states.${f.jurisdiction as Exclude<typeof f.jurisdiction, "central">}`)}
-            countLabel={t("countBadge", { count: format.number(f.liveCount) })}
+            countLabel={t(countKeys(f.countSource).badge, { count: format.number(f.liveCount) })}
           />
         </li>
       ))}
@@ -50,7 +51,7 @@ export default async function SchemesPage() {
       <MetricBanner
         totalLabel={t("totalLabel")}
         total={format.number(meta.total)}
-        note={meta.countSource === "live" ? t("asOf", { date }) : t("approximate")}
+        note={t(countKeys(meta.countSource).note, { date })}
       />
       <ViewToggle
         labels={{ state: t("stateToggle"), central: t("centralToggle") }}

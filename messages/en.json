@@ -49,6 +49,7 @@
     "stateToggle": "State / UT Schemes",
     "centralToggle": "Central Schemes",
     "countBadge": "{count} schemes",
+    "countBadgeApprox": "About {count} schemes",
     "cta": "Check Details & Apply",
     "filterLabel": "Filter by eligibility",
     "allTags": "All",
@@ -58,6 +59,7 @@
     "centralHeading": "Central Schemes",
     "stateHeading": "{state} Schemes",
     "stateIntro": "{count} schemes are listed on myScheme. A selection is shown below.",
+    "stateIntroApprox": "About {count} schemes are listed on myScheme. A selection is shown below.",
     "sourceNote": "Data from myScheme, read on {date}.",
     "states": {
       "tamil-nadu": "Tamil Nadu",

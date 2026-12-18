@@ -49,6 +49,7 @@
     "stateToggle": "రాష్ట్ర / కేంద్రపాలిత ప్రాంత పథకాలు",
     "centralToggle": "కేంద్ర పథకాలు",
     "countBadge": "{count} పథకాలు",
+    "countBadgeApprox": "సుమారు {count} పథకాలు",
     "cta": "వివరాలు చూసి దరఖాస్తు చేయండి",
     "filterLabel": "అర్హత ఆధారంగా వడపోత",
     "allTags": "అన్నీ",
@@ -58,6 +59,7 @@
     "centralHeading": "కేంద్ర పథకాలు",
     "stateHeading": "{state} పథకాలు",
     "stateIntro": "myScheme లో {count} పథకాలు ఉన్నాయి. ఎంపిక చేసిన కొన్ని క్రింద ఉన్నాయి.",
+    "stateIntroApprox": "myScheme లో సుమారు {count} పథకాలు ఉన్నాయి. ఎంపిక చేసిన కొన్ని క్రింద ఉన్నాయి.",
     "sourceNote": "{date} న myScheme నుండి తీసుకున్న సమాచారం.",
     "states": {
       "tamil-nadu": "తమిళనాడు",
