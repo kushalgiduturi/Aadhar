@@ -14,6 +14,9 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Copied third-party assets (scripts/copy-vendor-assets.mjs), git-ignored.
     "public/vendor/**",
+    // Playwright output (git-ignored).
+    "playwright-report/**",
+    "test-results/**",
   ]),
 ]);
 
