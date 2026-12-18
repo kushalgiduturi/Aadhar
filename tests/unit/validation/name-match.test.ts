@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { NAME_MIN } from "@/lib/validation/thresholds";
 import { jaroWinkler, nameScore, tokenSetRatio } from "@/lib/validation/name-match";
 
 describe("jaroWinkler", () => {
@@ -43,7 +44,15 @@ describe("nameScore", () => {
     expect(nameScore("", "asha")).toBe(0);
     expect(nameScore("Asha", "")).toBe(0);
   });
-  it("uses the whole text when it is shorter than the name", () => {
-    expect(nameScore("Asha Kumari Verma", "asha verma")).toBeGreaterThan(0.5);
+  it("uses the whole text when it is shorter than the name, scored by the token set", () => {
+    const score = nameScore("Asha Kumari Verma", "asha verma");
+    expect(score).toBeCloseTo(2 / 3, 5);
+    expect(score).toBeLessThan(NAME_MIN);
+  });
+  it.each(["Asha Kumar", "Asha Sharma", "Anil Verma"])("rejects a shared name part: %s", (other) => {
+    expect(nameScore("Asha Verma", `Bill to: ${other}, 14 Lake View Road`)).toBeLessThan(NAME_MIN);
+  });
+  it("still accepts a small OCR slip in one token", () => {
+    expect(nameScore("Asha Verma", "Bill to: Asha Vermaa")).toBeGreaterThanOrEqual(NAME_MIN);
   });
 });

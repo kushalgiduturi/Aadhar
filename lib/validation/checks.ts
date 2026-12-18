@@ -72,13 +72,19 @@ function isoDate(d: Date): string {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
 
+/** Start of the calendar day 3 months back, with the day clamped to the target month's length. */
+function threeMonthsBefore(now: Date): Date {
+  const first = new Date(now.getFullYear(), now.getMonth() - 3, 1);
+  const daysInMonth = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+  return new Date(first.getFullYear(), first.getMonth(), Math.min(now.getDate(), daysInMonth));
+}
+
 export function checkRecency(facts: DocumentFacts, input: ValidationInput): CheckResult {
   const required = POA_TYPES.find((t) => t.id === input.docType)?.recencyRequired ?? false;
   if (!required) return { id: "recency", status: "skipped", reasonKey: "notRequired" };
   const latest = latestDate(facts.text);
   if (!latest) return fail("recency", "noDate");
-  const cutoff = new Date(input.now);
-  cutoff.setMonth(cutoff.getMonth() - 3);
+  const cutoff = threeMonthsBefore(input.now);
   return latest < cutoff ? fail("recency", "tooOld", { date: isoDate(latest) }) : pass("recency");
 }
 

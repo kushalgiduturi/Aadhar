@@ -47,7 +47,17 @@ export function tokenSetRatio(a: string, b: string): number {
   return common / Math.max(A.size, B.size);
 }
 
-/** Best score of the name against every window of the same token count in the text. */
+/** Jaro-Winkler per token pair, in order; the weakest pair decides. 0 when the counts differ. */
+function perTokenScore(nameTokens: string[], windowTokens: string[]): number {
+  if (nameTokens.length !== windowTokens.length) return 0;
+  return Math.min(...nameTokens.map((t, i) => jaroWinkler(t, windowTokens[i] ?? "")));
+}
+
+/**
+ * Best score of the name against every window of the same token count in the text.
+ * A window scores the larger of its weakest token pair and its token-set ratio, so one shared
+ * first name is not enough but a swapped order still matches.
+ */
 export function nameScore(name: string, text: string): number {
   const nameTokens = tokens(name);
   const textTokens = tokens(text);
@@ -56,8 +66,8 @@ export function nameScore(name: string, text: string): number {
   const size = Math.min(nameTokens.length, textTokens.length);
   let best = 0;
   for (let i = 0; i + size <= textTokens.length; i++) {
-    const window = textTokens.slice(i, i + size).join(" ");
-    best = Math.max(best, jaroWinkler(target, window), tokenSetRatio(target, window));
+    const window = textTokens.slice(i, i + size);
+    best = Math.max(best, perTokenScore(nameTokens, window), tokenSetRatio(target, window.join(" ")));
     if (best === 1) break;
   }
   return best;

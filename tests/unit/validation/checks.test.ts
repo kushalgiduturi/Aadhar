@@ -155,6 +155,21 @@ describe("checkRecency", () => {
     const r = checkRecency(imageFacts({ text: "Statement 01/01/2025" }), { ...INPUT, docType: "bank-statement" });
     expect(r.reasonKey).toBe("tooOld");
   });
+  it("passes a date exactly 3 months back when now has a time of day", () => {
+    const now = new Date(2026, 11, 18, 15, 30);
+    expect(checkRecency(imageFacts({ text: "18/09/2026" }), { ...INPUT, now }).status).toBe("pass");
+  });
+  it("clamps the cutoff at month end: 31 May goes back to 28 Feb", () => {
+    const now = new Date(2026, 4, 31, 10, 0);
+    expect(checkRecency(imageFacts({ text: "01/03/2026" }), { ...INPUT, now }).status).toBe("pass");
+    expect(checkRecency(imageFacts({ text: "28/02/2026" }), { ...INPUT, now }).status).toBe("pass");
+    expect(checkRecency(imageFacts({ text: "27/02/2026" }), { ...INPUT, now }).reasonKey).toBe("tooOld");
+  });
+  it("clamps the cutoff at month end: 31 Dec goes back to 30 Sep", () => {
+    const now = new Date(2026, 11, 31, 9, 0);
+    expect(checkRecency(imageFacts({ text: "30/09/2026" }), { ...INPUT, now }).status).toBe("pass");
+    expect(checkRecency(imageFacts({ text: "29/09/2026" }), { ...INPUT, now }).reasonKey).toBe("tooOld");
+  });
   it("is skipped for a passport with notRequired", () => {
     const r = checkRecency(imageFacts({ text: "01/01/2000" }), { ...INPUT, docType: "passport" });
     expect(r).toMatchObject({ status: "skipped", reasonKey: "notRequired" });
