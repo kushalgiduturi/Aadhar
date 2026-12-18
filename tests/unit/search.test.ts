@@ -63,6 +63,11 @@ describe("createSearch", () => {
     for (const q of ["", " ", "a"]) expect(search(q)).toEqual({ state: "idle", groups: [] });
   });
 
+  it("is idle for queries with no letter or digit, but still searches 'a('", () => {
+    for (const q of ["((", "[\\", "--", "( )"]) expect(search(q)).toEqual({ state: "idle", groups: [] });
+    expect(search("a(").state).not.toBe("idle");
+  });
+
   it("reports none for nonsense", () => {
     expect(search("zzzzqq")).toEqual({ state: "none", groups: [] });
   });

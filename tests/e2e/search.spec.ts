@@ -49,7 +49,7 @@ test.describe("landing search", () => {
     await input.fill("(");
     await expect(page.getByRole("status")).toHaveText("Type at least 2 characters to search.");
     await input.fill("([\\");
-    await expect(page.getByRole("status")).toHaveText("No results found. Try a different word.");
+    await expect(page.getByRole("status")).toHaveText("Type at least 2 characters to search.");
   });
 
   test("Hindi: translated placeholder, headings and category match", async ({ page }) => {

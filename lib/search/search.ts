@@ -5,6 +5,7 @@ export const MIN_QUERY_LENGTH = 2;
 export const MAX_PER_GROUP = 5;
 export const FUSE_THRESHOLD = 0.3;
 
+const HAS_SEARCHABLE_CHAR = /[\p{L}\p{N}]/u;
 const KIND_ORDER: SearchKind[] = ["scheme", "service", "category"];
 
 export function createSearch(docs: SearchDoc[]): (query: string) => SearchResults {
@@ -26,7 +27,8 @@ export function createSearch(docs: SearchDoc[]): (query: string) => SearchResult
 
   return (query) => {
     const q = query.trim();
-    if (q.length < MIN_QUERY_LENGTH) return { state: "idle", groups: [] };
+    // Idle when too short or when there is no letter/digit to match on (e.g. "((", "--").
+    if (q.length < MIN_QUERY_LENGTH || !HAS_SEARCHABLE_CHAR.test(q)) return { state: "idle", groups: [] };
     const groups: SearchGroup[] = [];
     for (const { kind, fuse } of indexes) {
       const items = fuse

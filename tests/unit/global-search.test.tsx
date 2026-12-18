@@ -81,6 +81,15 @@ describe("GlobalSearch", () => {
     }
   });
 
+  it("shows the idle hint for a multi-character punctuation-only query", async () => {
+    const { user, input } = setup();
+    // user-event treats "[" and "{" as key descriptors, so they are doubled to type literally.
+    await user.type(input, "(([[--{{");
+    expect(input).toHaveValue("(([--{");
+    expect(screen.getByRole("status")).toHaveTextContent(labels.idleHint);
+    expect(screen.getByRole("status")).not.toHaveTextContent(labels.noResults);
+  });
+
   it("clears on Escape and keeps focus on the input", async () => {
     const { user, input } = setup();
     await user.type(input, "aadhaar");
