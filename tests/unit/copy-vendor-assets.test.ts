@@ -7,6 +7,13 @@ import { copyVendorAssets } from "../../scripts/copy-vendor-assets.mjs";
 
 const EXPECTED = [
   "pdfjs/pdf.worker.min.mjs",
+  // Image decoders pdf.js loads from wasmUrl: JBIG2 and CCITT (black-and-white scans), JPEG 2000,
+  // ICC colour profiles, each with its plain-JS fallback.
+  "pdfjs/wasm/jbig2.wasm",
+  "pdfjs/wasm/jbig2_nowasm_fallback.js",
+  "pdfjs/wasm/openjpeg.wasm",
+  "pdfjs/wasm/openjpeg_nowasm_fallback.js",
+  "pdfjs/wasm/qcms_bg.wasm",
   "tesseract/worker.min.js",
   "tesseract/core/tesseract-core.wasm.js",
   "tesseract/core/tesseract-core.wasm",

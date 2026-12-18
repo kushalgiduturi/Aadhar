@@ -1,4 +1,4 @@
-// Copies the pdf.js worker and the tesseract.js worker, wasm cores and language data
+// Copies the pdf.js worker and image-decoder wasm, and the tesseract.js worker, wasm cores and language data
 // from node_modules into public/vendor/ so they are served from the same origin (no CDN).
 // Runs before dev and build (predev, prebuild). Output is git-ignored.
 import { copyFile, mkdir, readdir, stat } from "node:fs/promises";
@@ -12,6 +12,19 @@ const pkgDir = (name) => dirname(require.resolve(`${name}/package.json`));
 /** tesseract.js uses LSTM only (OEM 1), whose default language data is the 4.0.0_best_int set. */
 const LANG_SET = "4.0.0_best_int";
 const LANGS = ["eng", "hin"];
+/**
+ * pdf.js image decoders loaded from the getDocument `wasmUrl`: JBIG2 and CCITT (black-and-white
+ * office scans), JPEG 2000 (openjpeg) and ICC colour (qcms), plus the plain-JS fallbacks used when
+ * wasm cannot start. Without them those scans render as a blank page. quickjs (PDF scripting) is
+ * not copied: scripting stays off.
+ */
+const PDFJS_WASM = [
+  "jbig2.wasm",
+  "jbig2_nowasm_fallback.js",
+  "openjpeg.wasm",
+  "openjpeg_nowasm_fallback.js",
+  "qcms_bg.wasm",
+];
 
 function plan() {
   const pdfjs = pkgDir("pdfjs-dist");
@@ -20,6 +33,7 @@ function plan() {
   const items = [
     { from: join(pdfjs, "build", "pdf.worker.min.mjs"), to: "pdfjs/pdf.worker.min.mjs" },
     { from: join(tess, "dist", "worker.min.js"), to: "tesseract/worker.min.js" },
+    ...PDFJS_WASM.map((f) => ({ from: join(pdfjs, "wasm", f), to: `pdfjs/wasm/${f}` })),
   ];
   for (const lang of LANGS) {
     items.push({

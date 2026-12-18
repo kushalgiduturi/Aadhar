@@ -161,6 +161,22 @@ test.describe("Upload: validation results (acceptance 7)", () => {
     });
   }
 
+  // tests/fixtures/fixtures.md: the 1-bit scan has no blue ink, so only the signature heuristic fails.
+  test("a black-and-white CCITT scan renders, is read by OCR and is not reported as blurry or unreadable", async ({ page }) => {
+    await open(page);
+    await fillDetails(page);
+    await validate(page, "bw-scanned-bill.pdf");
+    const banner = failBanner(page);
+    await expect(banner).toContainText(u.reasons.noSignature);
+    for (const reason of [u.reasons.blurry, u.reasons.noText, u.reasons.readFailed, "Image resolution below 300 DPI"]) {
+      await expect(banner).not.toContainText(reason);
+    }
+    const passed = `(${u.result.status.pass})`;
+    for (const id of ["resolution", "text", "name", "address", "docType", "recency"] as const) {
+      await expect(page.locator("main")).toContainText(`${u.checks[id]} ${passed}`);
+    }
+  });
+
   test("Re-upload returns to step 2 with an empty input, and the same file can be chosen again", async ({ page }) => {
     await open(page);
     await fillDetails(page);

@@ -4,7 +4,9 @@
  * The persona is fictional: Asha Verma, 14 Lake View Road, Gandhi Nagar, Hyderabad 500 001.
  * Run: npm run fixtures
  */
-import { mkdirSync, statSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { chromium, type Page } from "@playwright/test";
 
@@ -95,6 +97,43 @@ async function renderPdf(page: Page, html: string, scale: number): Promise<Buffe
   return page.pdf({ format: "A4", printBackground: true, scale, margin: { top: "0", right: "0", bottom: "0", left: "0" } });
 }
 
+/**
+ * Pillow converts the good bill to a 1-bit image and saves it as a one-page PDF. For mode "1" images
+ * Pillow writes the image with /CCITTFaxDecode (Group 4, K -1), the encoding of a black-and-white
+ * office scanner. Threshold, no dithering, so text stays crisp like a real B&W scan.
+ * 1240 by 1754 px at 150 DPI gives a 595.2 by 841.92 pt page.
+ */
+const BW_SCRIPT = `
+import sys
+from PIL import Image
+src, dst = sys.argv[1], sys.argv[2]
+im = Image.open(src).convert("L").point(lambda p: 255 if p > 160 else 0, mode="1")
+im.save(dst, "PDF", resolution=150)
+`;
+
+/**
+ * Black-and-white CCITT G4 scan of the good bill. Needs Python 3 with Pillow at generation time
+ * (the repo has no pure-JS CCITT encoder). Without them the committed file is kept as it is.
+ */
+function bwScannedPdf(png: Buffer): Buffer | null {
+  const dir = mkdtempSync(join(tmpdir(), "bw-fixture-"));
+  try {
+    const src = join(dir, "in.png");
+    const dst = join(dir, "out.pdf");
+    writeFileSync(src, png);
+    const run = spawnSync("python", ["-c", BW_SCRIPT, src, dst], { encoding: "utf8" });
+    if (run.status !== 0 || !existsSync(dst)) {
+      console.warn(`bw-scanned-bill.pdf: Python with Pillow is not available (${run.stderr || run.error}).`);
+      return null;
+    }
+    const pdf = readFileSync(dst);
+    if (!pdf.includes("/CCITTFaxDecode")) throw new Error("bw-scanned-bill.pdf is not CCITT encoded");
+    return pdf;
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 type Fixture = { file: string; outcome: string; bytes: Buffer };
 
 async function main() {
@@ -154,6 +193,14 @@ async function main() {
     "PASS: the good PNG embedded as a full-page image, no text layer; read by rasterising page 1 at 150 DPI and OCR.",
     await renderPdf(page, scannedHtml, 1),
   );
+  const bwOutcome =
+    "FAIL signature (heuristic) only: the good bill as a black-and-white office scan (1-bit, CCITT Group 4 PDF, 150 DPI, " +
+    "no text layer). The page renders, OCR reads it, and resolution, text, name, address, type and date all pass. A 1-bit " +
+    "scan has no blue ink, so the pen-ink signature heuristic cannot see the signature (known limitation). Without the " +
+    "self-hosted pdf.js decoders (wasmUrl) the page renders blank and fails as blurry with too little text.";
+  const bw = bwScannedPdf(goodPng) ?? (existsSync(join(OUT, "bw-scanned-bill.pdf")) ? readFileSync(join(OUT, "bw-scanned-bill.pdf")) : null);
+  if (!bw) throw new Error("bw-scanned-bill.pdf: install Python 3 with Pillow to generate it");
+  add("bw-scanned-bill.pdf", bwOutcome, bw);
 
   await browser.close();
 
@@ -202,6 +249,7 @@ e2e clock in \`tests/e2e/upload.spec.ts\` (\`NOW\`) to the new generation date p
 | \`old-bill.png\` | 1965.3 | 0.00935 |
 | \`low-res-bill.png\` | 5396.1 | 0.00899 |
 | \`no-signature-bill.png\` | 1855.5 | 0 |
+| \`bw-scanned-bill.pdf\` | passes BLUR_MIN | 0 (1-bit, no colour) |
 
 Thresholds in \`lib/validation/thresholds.ts\`: \`BLUR_MIN = 100\` (passing minimum 1573.9, failing
 1.1) and \`INK_MIN = 0.002\` (passing minimum 0.00899, failing 0). Both separate every fixture with a

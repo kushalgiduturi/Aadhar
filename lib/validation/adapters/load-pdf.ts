@@ -4,6 +4,11 @@ import { MAX_PDF_PAGES } from "../thresholds";
 import { readRaster, whiteCanvas, type Raster } from "./image";
 
 export const PDF_WORKER_SRC = "/vendor/pdfjs/pdf.worker.min.mjs";
+/**
+ * Self-hosted pdf.js image decoders (JBIG2, CCITT, JPEG 2000, ICC). Without them a black-and-white
+ * or JPEG 2000 scan renders as a blank page. Copied by scripts/copy-vendor-assets.mjs.
+ */
+export const PDF_WASM_URL = "/vendor/pdfjs/wasm/";
 /** Page 1 of a scanned PDF is rasterised at 150 DPI (PDF units are 72 per inch). */
 const RENDER_SCALE = 150 / 72;
 /** Guards against huge page sizes: the render never exceeds this many pixels on its longest side. */
@@ -25,6 +30,9 @@ export async function openPdf(data: Uint8Array, signal: AbortSignal): Promise<Op
     data,
     enableXfa: false,
     stopAtErrors: false,
+    wasmUrl: PDF_WASM_URL,
+    // Only real errors reach the console; pdf.js warns about many harmless quirks of real-world PDFs.
+    verbosity: pdfjs.VerbosityLevel.ERRORS,
   });
   const close = async () => {
     signal.removeEventListener("abort", onAbort);

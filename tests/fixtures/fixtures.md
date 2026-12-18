@@ -22,6 +22,7 @@ template in Playwright's Chromium, offline. Do not edit these files by hand.
 | `low-res-bill.png` | 46 KB | FAIL resolution (below 150 DPI): 620 by 877 px, A4 at 75 DPI. |
 | `no-signature-bill.png` | 103 KB | FAIL signature (heuristic): no blue ink in the lower third; every other check passes. |
 | `scanned-bill.pdf` | 94 KB | PASS: the good PNG embedded as a full-page image, no text layer; read by rasterising page 1 at 150 DPI and OCR. |
+| `bw-scanned-bill.pdf` | 8 KB | FAIL signature (heuristic) only: the good bill as a black-and-white office scan (1-bit, CCITT Group 4 PDF, 150 DPI, no text layer). The page renders, OCR reads it, and resolution, text, name, address, type and date all pass. A 1-bit scan has no blue ink, so the pen-ink signature heuristic cannot see the signature (known limitation). Without the self-hosted pdf.js decoders (wasmUrl) the page renders blank and fails as blurry with too little text. |
 
 ## Measured metrics and thresholds (Task 5, 2026-12-18)
 
@@ -40,6 +41,7 @@ e2e clock in `tests/e2e/upload.spec.ts` (`NOW`) to the new generation date plus 
 | `old-bill.png` | 1965.3 | 0.00935 |
 | `low-res-bill.png` | 5396.1 | 0.00899 |
 | `no-signature-bill.png` | 1855.5 | 0 |
+| `bw-scanned-bill.pdf` | passes BLUR_MIN | 0 (1-bit, no colour) |
 
 Thresholds in `lib/validation/thresholds.ts`: `BLUR_MIN = 100` (passing minimum 1573.9, failing
 1.1) and `INK_MIN = 0.002` (passing minimum 0.00899, failing 0). Both separate every fixture with a
