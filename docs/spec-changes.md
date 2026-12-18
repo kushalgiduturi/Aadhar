@@ -15,8 +15,8 @@ Deviations from `docs/spec.md` (the docx). Each entry: what, why, source.
 
 ## To be verified (filled in during P2 and P5)
 
-- [ ] Update Address fee (spec: Rs 75) and SLA (spec: up to 30 days) against uidai.gov.in. Fee confirmed: uidai.gov.in homepage showed "Address Update ... ₹75 fee" on 2026-12-18; SLA still to verify in P5.
-- [ ] PoA document list against UIDAI's current supporting documents list
+- [x] Update Address fee (spec: Rs 75) and SLA (spec: up to 30 days) against uidai.gov.in. Fee confirmed on 2026-12-18; SLA corrected to 21 days from the Citizens Charter (see "P5 decisions").
+- [x] PoA document list against UIDAI's current supporting documents list (see "P5 decisions")
 - [x] Tamil Nadu schemes: each of the 10 verified on myscheme; replacements listed in "P2 data decisions"
       (watch: "Innisai Karangal", "Uzhavar Santhai & Crop Insurance Assistance" is two things)
 
@@ -78,3 +78,22 @@ Tamil Nadu (spec section 3.3) checked one by one on myScheme search:
 | Menu labels | Group and item labels are translated (hi, te), using आधार / ఆధార్; e-KYC, PVC, EID, SID and Virtual ID stay in Latin script. | They are generic actions, not brand names; unlike service names in P3. |
 | Highlight | "Update Services" is highlighted with the site's `brand-50` background and a `brand-700` top border, not image 2's pink. | Keep the design system's palette. |
 | Layout | 5 columns from 1280px, 2 at 768px, stacked on mobile. | Diagram wins: all 5 groups (spec.md had 2 columns). |
+
+## P5 decisions (2026-12-18)
+
+Sources, downloaded with the user's approval into a scratch folder and not committed: "List of Acceptable Documents for Enrolment and Update" (UIDAI, 22 pages, dated 2026-06) and the UIDAI Citizens Charter 2026 (30 pages). Section numbers below are the serial numbers in List IV ("for update of information in respect of Aadhaar Number Holder of any age"), printed on PDF pages 9 to 11.
+
+| Topic | Decision | Reason |
+|---|---|---|
+| Fee badge | "₹ 75 Fee", unchanged. | Confirmed on the uidai.gov.in homepage on 2026-12-18. The Citizens Charter does not state fees for address update. |
+| Time badge | Changed from "Up to 30 days" to "Up to 21 days" (hi: अधिकतम 21 दिन, te: గరిష్టంగా 21 రోజులు). | Citizens Charter section 6.4 (PDF pages 14 and 15), row "c. Address update": "Normally up to 21 days from the date of request", both at an enrolment centre and on the myAadhaar portal or app. 30 days appears there only for a major name change and for date of birth correction. The charter's wording is "normally", so the badge stays "Up to". |
+| Passport | Kept. Label: "Valid Indian passport". | List IV, Sl. 1. |
+| Bank statement | Kept as a type; label changed to "Bank account or credit card statement, with bank stamp and signature (not older than 3 months)". The spec's "Passbook ... with photograph and bank seal" is dropped from this item. | List IV, Sl. 16 (statement, not older than 3 months). A bank passbook is a separate row, Sl. 15, with no age limit. |
+| Voter ID | Kept. Label: "Voter ID or e-Voter ID card (EPIC)". | List IV, Sl. 3. |
+| Ration card | Kept. Label: "Ration or PDS photo card, or e-Ration card". | List IV, Sl. 2. The spec's "with applicant name and family address" is not in the official wording. |
+| Utility bill | Kept. Label widened to "Electricity, water, gas, or telephone and broadband bill (not older than 3 months)". | List IV, Sl. 20, 21, 22 and 25, each "not older than 3 months". The spec named only electricity, piped gas and water. |
+| Property tax | Kept. Label changed to "Property tax receipt (not older than 1 year)". | List IV, Sl. 23. The spec said "current financial year". |
+| Rent agreement | Kept. Label changed to "Rent, lease, or leave and licence agreement (registered or unregistered)". | List IV, Sl. 24: "registered or unregistered rent, lease agreement or leave and licence agreement". The spec required registration. |
+| Recency check scope | Unchanged: only bank statement and utility bill are checked for a date. | The plan fixes this. Note: property tax receipts also have an age limit (1 year) but it is not checked in this prototype. |
+| Other accepted documents | Not added. | List IV has more address proofs (driving licence, MGNREGA job card, insurance policy and others). The spec and plan fix the 7 types the simulator understands; the page footnote says the list is based on UIDAI's list. |
+| Option 2 contrast | Option 2 uses ink text (not the muted or brand colours), measured at 4.70:1 after the 0.6 opacity. | `opacity: 0.6` is required; the muted colours would fall below 4.5:1 once dimmed. |

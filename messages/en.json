@@ -162,5 +162,34 @@
       "check-update-status": "Check Enrolment / Update Status",
       "check-grievance": "Check Grievance / Feedback Status"
     }
+  },
+  "updateAddress": {
+    "breadcrumb": "Update Address",
+    "heading": "Update Address",
+    "subtitle": "Update your new address on Aadhaar using your documents or your family member's Aadhaar.",
+    "feeBadge": "₹ 75 Fee",
+    "timeBadge": "Up to 21 days",
+    "question": "How do you want to update your address on Aadhaar?",
+    "optionDocument": {
+      "title": "Using your document",
+      "body": "Provide a recent proof of address with your name and new address."
+    },
+    "optionFamily": {
+      "title": "Using your family member's Aadhaar",
+      "body": "Use a family member's Aadhaar with the new address to update your address."
+    },
+    "start": "Start",
+    "documentsToggle": "List of supporting documents",
+    "documentsHint": "View the list of valid documents required for your update request.",
+    "documentsSource": "Based on the UIDAI list of acceptable documents for Aadhaar update.",
+    "poa": {
+      "passport": "Valid Indian passport",
+      "bank-statement": "Bank account or credit card statement, with bank stamp and signature (not older than 3 months)",
+      "voter-id": "Voter ID or e-Voter ID card (EPIC)",
+      "ration-card": "Ration or PDS photo card, or e-Ration card",
+      "utility-bill": "Electricity, water, gas, or telephone and broadband bill (not older than 3 months)",
+      "property-tax": "Property tax receipt (not older than 1 year)",
+      "rent-agreement": "Rent, lease, or leave and licence agreement (registered or unregistered)"
+    }
   }
 }
