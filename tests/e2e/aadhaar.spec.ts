@@ -88,6 +88,37 @@ test.describe("Aadhaar services menu", () => {
     }
   });
 
+  test("text in disabled items meets 4.5:1 contrast on its real background", async ({ page }) => {
+    // axe skips aria-disabled subtrees, so measure directly.
+    await page.goto("/en/services/aadhaar");
+    const failures = await page.locator('main section [aria-disabled="true"]').evaluateAll((els) => {
+      const rgb = (c: string) => (c.match(/[\d.]+/g) ?? []).map(Number);
+      const lum = ([r, g, b]: number[]) => {
+        const f = (v: number) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+        return 0.2126 * f(r!) + 0.7152 * f(g!) + 0.0722 * f(b!);
+      };
+      const bgOf = (el: Element | null): number[] => {
+        for (let e = el; e; e = e.parentElement) {
+          const c = rgb(getComputedStyle(e).backgroundColor);
+          if (c.length >= 3 && (c[3] ?? 1) > 0) return c;
+        }
+        return [255, 255, 255];
+      };
+      const out: string[] = [];
+      for (const root of els) {
+        for (const el of root.querySelectorAll("span")) {
+          if (!el.childNodes.length || ![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim())) continue;
+          const fg = lum(rgb(getComputedStyle(el).color));
+          const bg = lum(bgOf(el));
+          const ratio = (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
+          if (ratio < 4.5) out.push(`${el.textContent!.trim()} ${ratio.toFixed(2)}`);
+        }
+      }
+      return out;
+    });
+    expect(failures).toEqual([]);
+  });
+
   for (const path of ["/en/services/aadhaar", "/hi/services/aadhaar", "/te/services/aadhaar"]) {
     test(`axe: no serious or critical issues on ${path}`, async ({ page }) => {
       await page.goto(path);

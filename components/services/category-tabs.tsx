@@ -12,12 +12,14 @@ export type CategoryTabsProps = {
   label: string;
   scrollLabels: { left: string; right: string };
   panels: Record<CategorySlug, ReactNode>;
+  /** True once the URL-aware tabs have replaced the static fallback. */
+  ready?: boolean;
 };
 
 const smooth = (): ScrollBehavior =>
   typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 
-export function CategoryTabs({ tabs, selected, onSelect, label, scrollLabels, panels }: CategoryTabsProps) {
+export function CategoryTabs({ tabs, selected, onSelect, label, scrollLabels, panels, ready }: CategoryTabsProps) {
   const stripRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -82,6 +84,7 @@ export function CategoryTabs({ tabs, selected, onSelect, label, scrollLabels, pa
           ref={stripRef}
           role="tablist"
           aria-label={label}
+          data-ready={ready ? "true" : undefined}
           className="flex min-w-0 flex-1 snap-x snap-mandatory gap-2 overflow-x-auto py-1 [scrollbar-width:thin]"
         >
           {tabs.map((tab, i) => {

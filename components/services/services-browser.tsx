@@ -14,5 +14,5 @@ export function ServicesBrowser(props: ServicesBrowserProps) {
   // replaceState keeps tab changes out of the back history; Next syncs useSearchParams with it.
   const onSelect = (slug: CategorySlug) => window.history.replaceState(null, "", `?category=${slug}`);
 
-  return <CategoryTabs {...props} selected={selected} onSelect={onSelect} />;
+  return <CategoryTabs {...props} selected={selected} onSelect={onSelect} ready />;
 }

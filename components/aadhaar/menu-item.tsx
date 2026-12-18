@@ -28,7 +28,7 @@ export function MenuItem({ item, label, comingSoonLabel, officialLinkLabel, newT
   }
 
   return (
-    <div className="flex flex-col gap-1.5 px-3 py-2">
+    <div className="flex flex-col gap-1.5 rounded-control bg-surface px-3 py-2">
       <div aria-disabled="true" className="flex items-start gap-3 text-ink-disabled">
         <Icon aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
         <span className="flex min-w-0 flex-col gap-1">
