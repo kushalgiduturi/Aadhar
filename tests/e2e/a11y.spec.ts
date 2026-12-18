@@ -106,8 +106,14 @@ test.describe("keyboard", () => {
       const el = document.activeElement as HTMLElement | null;
       if (!el || el === document.body) return null;
       const s = getComputedStyle(el);
-      const visible =
-        (s.outlineStyle !== "none" && parseFloat(s.outlineWidth) > 0) || (s.boxShadow !== "none" && s.boxShadow !== "");
+      const outlineVisible =
+        s.outlineStyle !== "none" && parseFloat(s.outlineWidth) > 0 && !/rgba\(.*,\s*0\)$/.test(s.outlineColor);
+      // A shadow only counts when focus changes it: a permanent card shadow is not a focus indicator.
+      const focusedShadow = s.boxShadow;
+      el.blur();
+      const blurredShadow = getComputedStyle(el).boxShadow;
+      el.focus();
+      const visible = outlineVisible || focusedShadow !== blurredShadow;
       return {
         visible,
         text: (el.getAttribute("aria-label") || el.textContent || el.getAttribute("placeholder") || "").trim().slice(0, 40),
@@ -139,6 +145,25 @@ test.describe("keyboard", () => {
       expect(switcherAt, "language switcher is before search").toBeGreaterThan(0);
       const cards = stops.slice(searchAt + 1).filter((s) => s.tag === "a" && s.inMain && s.href?.startsWith(`/${locale}/`));
       expect(cards.map((c) => c.href)).toEqual(expect.arrayContaining([`/${locale}/schemes`, `/${locale}/services`]));
+    });
+  }
+
+  const FOCUS_ROUTES = ["/services", "/services/aadhaar", "/services/aadhaar/update-address"];
+  for (const route of FOCUS_ROUTES) {
+    test(`${route}: every focusable element shows a focus indicator`, async ({ page }, testInfo) => {
+      test.skip(testInfo.project.name !== "desktop", "desktop only to keep the run short");
+      await open(page, "en", route);
+      const seen: string[] = [];
+      for (let i = 0; i < 150; i++) {
+        await page.keyboard.press("Tab");
+        const info = await describeFocus(page);
+        if (!info) break;
+        const id = `${info.tag}:${info.href ?? ""}:${info.text}`;
+        if (seen.includes(id)) break;
+        seen.push(id);
+        expect(info.visible, `focus indicator on "${info.text}" (${info.tag})`).toBe(true);
+      }
+      expect(seen.length).toBeGreaterThan(5);
     });
   }
 
