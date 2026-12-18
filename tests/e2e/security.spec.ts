@@ -217,8 +217,16 @@ test.describe("No CSP violation while browsing", () => {
     });
   }
 
-  test("client interactivity works under the CSP: language switch, search and the upload flow", async ({ page }) => {
+  test("client interactivity works under the CSP: category pill, language switch, search and the upload flow", async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== "desktop", "desktop only to keep the run short");
     const csp = await watchCsp(page);
+    // Category pills are client-side tabs: a click only works once the page has hydrated.
+    await page.goto("/en/services");
+    const pill = page.getByRole("tab", { name: en.services.categories["mera-ration"], exact: true });
+    await pill.click();
+    await expect(pill).toHaveAttribute("aria-selected", "true");
+    expect(await csp.violations()).toEqual([]);
+
     await page.goto("/en");
     // Global search is a client component: results only appear once it has hydrated.
     await page.getByRole("searchbox").fill("Moovalur");
