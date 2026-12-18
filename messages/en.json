@@ -124,6 +124,11 @@
     }
   },
   "aadhaar": {
+    "heading": "Aadhaar Services",
+    "breadcrumb": "Aadhaar",
+    "intro": "Simulated UIDAI services menu. Only Update Address works in this prototype; other services link to the official UIDAI website.",
+    "officialLink": "Go to official UIDAI",
+    "inPerson": "Requires in-person visit",
     "groups": {
       "plan-enrolment": "Plan Enrolment",
       "update-services": "Update Services",

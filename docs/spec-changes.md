@@ -15,7 +15,7 @@ Deviations from `docs/spec.md` (the docx). Each entry: what, why, source.
 
 ## To be verified (filled in during P2 and P5)
 
-- [ ] Update Address fee (spec: Rs 75) and SLA (spec: up to 30 days) against uidai.gov.in
+- [ ] Update Address fee (spec: Rs 75) and SLA (spec: up to 30 days) against uidai.gov.in. Fee confirmed: uidai.gov.in homepage showed "Address Update ... ₹75 fee" on 2026-12-18; SLA still to verify in P5.
 - [ ] PoA document list against UIDAI's current supporting documents list
 - [x] Tamil Nadu schemes: each of the 10 verified on myscheme; replacements listed in "P2 data decisions"
       (watch: "Innisai Karangal", "Uzhavar Santhai & Crop Insurance Assistance" is two things)
@@ -68,3 +68,13 @@ Tamil Nadu (spec section 3.3) checked one by one on myScheme search:
 | Free Laptop Distribution | Not on myScheme | Unemployed Youth Employment Generation Programme |
 
 **Impact on acceptance item 1:** PROMPT.md expects landing search to find "Naan Mudhalvan", but it is not on myScheme and cannot be shown without inventing it. P6 needs a decision: change that test term (for example to "Pudhumai Penn" via the scheme's alias, or "Moovalur").
+
+## P4 decisions (2026-12-18)
+
+| Topic | Decision | Reason |
+|---|---|---|
+| "Go to official UIDAI" target | Every one of the 23 inactive items links to `https://uidai.gov.in/` (new tab). | UIDAI's own per-service links currently point at `myaadhaarbeta.uidai.gov.in` and may move; the homepage is stable and was opened on 2026-12-18. |
+| Link names | Each official link has an explicit accessible name, "Go to official UIDAI: <item> (opens in new tab)", starting with its visible text. | 23 links share one visible label; screen-reader users need to tell them apart (WCAG 2.4.4, 2.5.3). |
+| Menu labels | Group and item labels are translated (hi, te), using आधार / ఆధార్; e-KYC, PVC, EID, SID and Virtual ID stay in Latin script. | They are generic actions, not brand names; unlike service names in P3. |
+| Highlight | "Update Services" is highlighted with the site's `brand-50` background and a `brand-700` top border, not image 2's pink. | Keep the design system's palette. |
+| Layout | 5 columns from 1280px, 2 at 768px, stacked on mobile. | Diagram wins: all 5 groups (spec.md had 2 columns). |
