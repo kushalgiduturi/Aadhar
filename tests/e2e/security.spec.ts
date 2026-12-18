@@ -184,6 +184,14 @@ test.describe("Response header hygiene (security review)", () => {
     }
   });
 
+  test("Info: no X-Powered-By header and no interest-cohort in Permissions-Policy", async ({ request }) => {
+    for (const url of ["/en", "/en/nope", "/vendor/tesseract/worker.min.js"]) {
+      const res = await request.get(url);
+      expect(res.headers()["x-powered-by"], url).toBeUndefined();
+      expect(res.headers()["permissions-policy"], url).not.toContain("interest-cohort");
+    }
+  });
+
 });
 
 test.describe("No CSP violation while browsing", () => {
