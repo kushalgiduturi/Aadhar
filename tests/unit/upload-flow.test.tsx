@@ -123,6 +123,32 @@ describe("UploadFlow upload step", () => {
     expect(heading.closest("[aria-busy]")).toBeNull();
   });
 
+  it("mounts the live region empty, fills it with the stage, and keeps it out of the progress and result views", async () => {
+    let release: (f: DocumentFacts) => void = () => undefined;
+    const extract = vi.fn<ExtractFn>((file, { onStage }) => {
+      onStage("text");
+      return new Promise((resolve) => {
+        release = resolve;
+        void file;
+      });
+    });
+    const { user } = renderFlow(extract);
+    const region = document.querySelector('[role="status"][aria-live="polite"]')!;
+    expect(region).not.toBeNull();
+    expect(region).toBeEmptyDOMElement();
+    await fillDetails(user);
+    await user.upload(fileInput(), pngFile());
+    await user.click(await screen.findByRole("button", { name: u.file.validate }));
+    await screen.findByRole("heading", { name: u.progress.heading });
+    expect(document.querySelector('[role="status"][aria-live="polite"]')).toBe(region);
+    expect(region).toHaveTextContent(u.progress.stages.text);
+    expect(document.querySelectorAll("[aria-live]")).toHaveLength(1);
+    await act(async () => release(failingFacts(pngFile())));
+    await screen.findByRole("region", { name: u.result.failHeading });
+    expect(document.querySelectorAll("[aria-live]")).toHaveLength(1);
+    expect(document.querySelector('[role="status"][aria-live="polite"]')).toBe(region);
+  });
+
   it("runs once even when two clicks land before React re-renders", async () => {
     const extract = vi.fn<ExtractFn>(() => new Promise(() => undefined));
     const { user } = renderFlow(extract);

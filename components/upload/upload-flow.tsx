@@ -107,8 +107,15 @@ export function UploadFlow({ extractFacts = loadAndExtract }: { extractFacts?: E
   const steps = [t("steps.details"), t("steps.upload"), t("steps.result")];
   const fileError = state.step === "upload" && state.error ? t(`reasons.${state.error}`) : undefined;
 
+  // Mounted empty on first render and filled later, so assistive tech announces the change.
+  // The result is announced by moving focus to its heading, so the region stays empty then.
+  const announcement = state.step === "validating" ? t(`progress.stages.${state.stage}`) : "";
+
   return (
     <div className="flex flex-col gap-6" data-ready={ready ? "true" : undefined}>
+      <p role="status" aria-live="polite" className="sr-only">
+        {announcement}
+      </p>
       <Stepper label={t("stepsLabel")} steps={steps} current={STEP_INDEX[state.step]} doneLabel={t("stepStatus.done")} />
 
       <div className="rounded-card border border-line bg-surface p-5 shadow-card md:p-8">

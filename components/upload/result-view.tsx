@@ -41,7 +41,6 @@ export function ResultView({ results, onReupload, headingRef }: ResultViewProps)
     <div className="flex flex-col gap-6">
       <section
         aria-labelledby={headingId}
-        aria-live="polite"
         className={cn(
           "flex flex-col gap-3 rounded-card border-2 p-6",
           passed ? "border-success bg-success-bg" : "border-danger bg-danger-bg",

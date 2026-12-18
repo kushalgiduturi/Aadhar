@@ -21,7 +21,7 @@ export function ProgressStages({ stage, headingRef }: ProgressStagesProps) {
         {t("heading")}
       </h2>
       <p className="text-sm text-ink-muted">{t("hint")}</p>
-      <ol className="flex flex-col gap-3" aria-live="polite">
+      <ol className="flex flex-col gap-3">
         {STAGES.map((s, i) => {
           const state = i < current ? "done" : i === current ? "current" : "pending";
           const Icon = state === "done" ? Check : state === "current" ? LoaderCircle : Circle;

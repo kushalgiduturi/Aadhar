@@ -2,22 +2,33 @@
 
 import { FileText } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
 type FilePreviewProps = { file: File };
 
 const isPdf = (file: File) => file.name.toLowerCase().endsWith(".pdf");
 
-/** Points the <img> at an object URL of the file, revoked when the file changes or the preview unmounts. */
-function useObjectUrlImage(file: File, enabled: boolean) {
-  const img = useRef<HTMLImageElement>(null);
-  useEffect(() => {
-    if (!enabled || !img.current) return;
-    const url = URL.createObjectURL(file);
-    img.current.src = url;
-    return () => URL.revokeObjectURL(url);
+/**
+ * An object URL of the file, created on subscribe and revoked on unsubscribe (file change or unmount).
+ * Null on the server and on the first render, so the <img> is only rendered once it has a src.
+ */
+function useObjectUrl(file: File, enabled: boolean) {
+  const store = useMemo(() => {
+    const current: { url: string | null } = { url: null };
+    return {
+      subscribe: () => {
+        if (!enabled) return () => undefined;
+        const made = URL.createObjectURL(file);
+        current.url = made;
+        return () => {
+          URL.revokeObjectURL(made);
+          current.url = null;
+        };
+      },
+      snapshot: () => current.url,
+    };
   }, [file, enabled]);
-  return img;
+  return useSyncExternalStore(store.subscribe, store.snapshot, () => null);
 }
 
 /** Renders page 1 through the lazily loaded pdf.js adapter. Returns false when it cannot be drawn. */
@@ -57,7 +68,7 @@ export function FilePreview({ file }: FilePreviewProps) {
   const t = useTranslations("upload.file");
   const format = useFormatter();
   const pdf = isPdf(file);
-  const img = useObjectUrlImage(file, !pdf);
+  const imageUrl = useObjectUrl(file, !pdf);
   const { canvas, ok: pdfOk } = usePdfPage(file, pdf);
   const mb = file.size >= 1024 * 1024;
   const size = format.number(mb ? file.size / (1024 * 1024) : file.size / 1024, { maximumFractionDigits: mb ? 1 : 0 });
@@ -71,11 +82,11 @@ export function FilePreview({ file }: FilePreviewProps) {
           ) : (
             <FileText aria-hidden="true" className="size-12 text-ink-muted" />
           )
-        ) : (
+        ) : imageUrl ? (
           // An object URL of the user's own file: next/image cannot optimise it, and it must not leave the browser.
           // eslint-disable-next-line @next/next/no-img-element
-          <img ref={img} alt={t("previewAlt", { name: file.name })} className="max-h-full max-w-full object-contain" />
-        )}
+          <img src={imageUrl} alt={t("previewAlt", { name: file.name })} className="max-h-full max-w-full object-contain" />
+        ) : null}
       </div>
       <figcaption className="flex min-w-0 flex-col gap-1">
         <span className="text-sm text-ink-muted">{t("selected")}</span>
