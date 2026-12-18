@@ -91,6 +91,12 @@
     }
   },
   "services": {
+    "heading": "Government Services",
+    "intro": "Choose a category. In this prototype only Aadhaar, under Utility & Bill Payments, is available.",
+    "tablistLabel": "Service categories",
+    "scrollLeft": "Scroll categories left",
+    "scrollRight": "Scroll categories right",
+    "englishNote": "Service names are shown in English.",
     "comingSoon": "Coming Soon",
     "comingSoonDescription": "Coming soon. This service is not available in the prototype.",
     "categories": {
