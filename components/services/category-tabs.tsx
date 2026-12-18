@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useRef, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, type KeyboardEvent, type ReactNode } from "react";
 import type { CategorySlug } from "@/lib/data/services-schema";
 import { cn } from "@/lib/utils";
 
@@ -20,6 +20,18 @@ const smooth = (): ScrollBehavior =>
 export function CategoryTabs({ tabs, selected, onSelect, label, scrollLabels, panels }: CategoryTabsProps) {
   const stripRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  // Keep the selected pill visible inside the strip (deep links, first paint), without moving the page.
+  const selectedIndex = tabs.findIndex((t) => t.slug === selected);
+  useEffect(() => {
+    const strip = stripRef.current;
+    const tab = tabRefs.current[selectedIndex];
+    if (!strip || !tab) return;
+    const left = tab.offsetLeft - strip.offsetLeft;
+    if (left < strip.scrollLeft || left + tab.offsetWidth > strip.scrollLeft + strip.clientWidth) {
+      strip.scrollLeft = left;
+    }
+  }, [selectedIndex]);
 
   function activate(index: number) {
     const tab = tabs[index];

@@ -24,19 +24,20 @@ export function ServiceCard({ service, categoryLabel, comingSoonLabel, comingSoo
         {service.monogram}
       </span>
       <span
+        data-part="name"
         lang={contentLang}
         title={service.name}
         className={cn("line-clamp-2 text-center text-sm font-semibold", enabled ? "text-ink" : "text-ink-disabled")}
       >
         {service.name}
       </span>
-      <span className="mt-auto flex flex-col items-center gap-1">
+      <span className="mt-auto flex w-full min-w-0 flex-col items-center gap-1">
         {!enabled && (
           <span className="rounded-chip border border-warning px-2 py-0.5 text-xs font-semibold text-warning">
             {comingSoonLabel}
           </span>
         )}
-        <span className="max-w-full truncate rounded-full bg-brand-50 px-2.5 py-0.5 text-xs text-brand-900">
+        <span title={categoryLabel} className="max-w-full truncate rounded-full bg-brand-50 px-2.5 py-0.5 text-xs text-brand-900">
           {categoryLabel}
         </span>
       </span>

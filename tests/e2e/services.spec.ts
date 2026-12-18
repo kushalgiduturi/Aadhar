@@ -7,7 +7,7 @@ import hi from "../../messages/hi.json";
 
 const label = (slug: (typeof CATEGORY_SLUGS)[number]) => en.services.categories[slug];
 const panel = (page: Page) => page.locator('[role="tabpanel"]:not([hidden])');
-const cardNames = (page: Page) => panel(page).locator("li span[title]");
+const cardNames = (page: Page) => panel(page).locator('li [data-part="name"]');
 const selected = (page: Page) => page.locator('[role="tab"][aria-selected="true"]');
 
 test.describe("services directory", () => {
@@ -51,8 +51,7 @@ test.describe("services directory", () => {
     await expect(last).toBeFocused();
     await expect(last).toBeInViewport();
     await page.keyboard.press("Tab");
-    await expect(page.getByRole("tab").filter({ has: page.locator(":focus") })).toHaveCount(0);
-    expect(await page.evaluate(() => document.activeElement?.getAttribute("role"))).not.toBe("tab");
+    await expect(panel(page)).toBeFocused();
   });
 
   test("deep links select the category; unknown values fall back to Utility", async ({ page }) => {
@@ -96,13 +95,36 @@ test.describe("services accessibility and layout", () => {
     });
   }
 
-  test("no page-level horizontal scroll at 360px in Hindi and Telugu", async ({ page }) => {
+  test("at 360px no category overflows its card or the page, in any language", async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
-    for (const path of ["/hi/services", "/te/services"]) {
-      await page.goto(path);
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-      expect(overflow, path).toBeLessThanOrEqual(0);
+    for (const locale of ["en", "hi", "te"]) {
+      for (const slug of CATEGORY_SLUGS) {
+        await page.goto(`/${locale}/services?category=${slug}`);
+        await expect(selected(page)).toBeVisible();
+        const where = `${locale} ${slug}`;
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+        expect(overflow, where).toBeLessThanOrEqual(0);
+        const spill = await panel(page)
+          .locator("li")
+          .evaluateAll((lis) =>
+            lis.flatMap((li) => {
+              const box = li.getBoundingClientRect();
+              return [...li.querySelectorAll("span")]
+                .map((el) => el.getBoundingClientRect())
+                .filter((r) => r.left < box.left - 0.5 || r.right > box.right + 0.5)
+                .map((r) => Math.round(r.width));
+            }),
+          );
+        expect(spill, where).toEqual([]);
+      }
     }
+  });
+
+  test("a deep link scrolls the selected pill into view on mobile", async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto("/en/services?category=general-services");
+    await expect(selected(page)).toHaveText(label("general-services"));
+    await expect(selected(page)).toBeInViewport();
   });
 
   test("six columns at 1280px", async ({ page }) => {
