@@ -34,7 +34,13 @@
     "disclaimerText": "This site is a student project built for learning. It does not collect, store or send personal data, and it is not affiliated with any government body. Document checks on this site are simulated."
   },
   "landing": {
-    "heading": "Find government schemes and services"
+    "heading": "Find government schemes and services",
+    "schemesTitle": "Government Schemes",
+    "schemesBody": "Explore and verify eligibility across {count}+ central and state-sponsored benefit programs.",
+    "schemesCta": "Explore Schemes",
+    "servicesTitle": "Government Services",
+    "servicesBody": "Access integrated citizen workflows, utility bill payments, identity management, and statutory forms.",
+    "servicesCta": "Access Services"
   },
   "notFound": {
     "heading": "Page not found",

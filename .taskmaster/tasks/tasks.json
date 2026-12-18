@@ -104,11 +104,12 @@
         "details": "15 categories in order, accessible horizontal scroll pill bar with arrows and roving focus, ?category param",
         "testStrategy": "",
         "priority": "high",
-        "status": "pending",
+        "status": "done",
         "dependencies": [
           "4"
         ],
-        "subtasks": []
+        "subtasks": [],
+        "updatedAt": "2026-12-18T04:22:02.001Z"
       },
       {
         "id": "9",
@@ -117,11 +118,12 @@
         "details": "Utility 17 cards in order, only Aadhaar enabled; 14 categories x 3 Coming Soon cards; disabled semantics + tooltips",
         "testStrategy": "",
         "priority": "high",
-        "status": "pending",
+        "status": "done",
         "dependencies": [
           "8"
         ],
-        "subtasks": []
+        "subtasks": [],
+        "updatedAt": "2026-12-18T04:22:02.007Z"
       },
       {
         "id": "10",
@@ -273,9 +275,9 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-18T04:01:59.155Z",
+      "lastModified": "2026-12-18T04:22:02.007Z",
       "taskCount": 20,
-      "completedCount": 7,
+      "completedCount": 9,
       "tags": [
         "master"
       ]
