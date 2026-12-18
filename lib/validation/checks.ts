@@ -12,6 +12,7 @@ import {
   MIN_LONG_EDGE,
   MIN_SHORT_EDGE,
   NAME_MIN,
+  RASTER_EDGE_TOLERANCE,
 } from "./thresholds";
 import type { CheckId, CheckResult, DocumentFacts, ValidationInput } from "./types";
 
@@ -37,7 +38,9 @@ export const checkResolution: Check = (facts) => {
   const { width, height } = facts.pixels;
   const long = Math.max(width, height);
   const short = Math.min(width, height);
-  if (long < MIN_LONG_EDGE || short < MIN_SHORT_EDGE) {
+  // Reaching here as a PDF means page 1 was rasterised by us (no text layer): allow rounding slack.
+  const slack = facts.kind === "pdf" ? 1 - RASTER_EDGE_TOLERANCE : 1;
+  if (long < MIN_LONG_EDGE * slack || short < MIN_SHORT_EDGE * slack) {
     const dpi = Math.floor(Math.min(long / 11.69, short / 8.27));
     return fail("resolution", "lowDpi", { dpi });
   }

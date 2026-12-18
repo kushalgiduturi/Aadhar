@@ -66,6 +66,35 @@ describe("checkResolution", () => {
     });
     expect(checkResolution(scanned, INPUT).reasonKey).toBe("lowDpi");
   });
+  describe("rasterised scanned pdf, about 1% edge tolerance", () => {
+    const rasterised = (width: number, height: number) =>
+      pdfFacts({
+        pdf: { encrypted: false, pages: 1, hasTextLayer: false, hasSignatureField: false },
+        pixels: { width, height },
+        blurScore: 500,
+      });
+    it("passes a 594 by 842 pt page rendered at 150 dpi (1238 by 1754 px)", () => {
+      expect(checkResolution(rasterised(1238, 1754), INPUT)).toMatchObject({ status: "pass", reasonKey: "ok" });
+    });
+    it("passes a render one pixel short on both edges (1239 by 1753 px)", () => {
+      expect(checkResolution(rasterised(1239, 1753), INPUT).status).toBe("pass");
+      expect(checkResolution(rasterised(1753, 1239), INPUT).status).toBe("pass");
+    });
+    it("still fails a genuinely low-resolution render with the honest dpi", () => {
+      expect(checkResolution(rasterised(1000, 1414), INPUT)).toMatchObject({
+        status: "fail",
+        reasonKey: "lowDpi",
+        params: { dpi: 120 },
+      });
+    });
+    it("does not extend the tolerance to uploaded images", () => {
+      expect(checkResolution(imageFacts({ pixels: { width: 1238, height: 1754 } }), INPUT)).toMatchObject({
+        status: "fail",
+        reasonKey: "lowDpi",
+        params: { dpi: 149 },
+      });
+    });
+  });
   it("fails with readFailed when no pixels are available", () => {
     expect(checkResolution(imageFacts({ pixels: undefined }), INPUT)).toMatchObject({
       status: "fail",

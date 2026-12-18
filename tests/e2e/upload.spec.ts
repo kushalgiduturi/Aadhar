@@ -126,7 +126,8 @@ test.describe("Upload: file gate (acceptance 6)", () => {
 test.describe("Upload: validation results (acceptance 7)", () => {
   test.setTimeout(OCR_TIMEOUT);
 
-  for (const file of ["good-bill.png", "good-bill.pdf"]) {
+  // scanned-bill.pdf has no text layer: page 1 is rasterised at 150 DPI and read by OCR.
+  for (const file of ["good-bill.png", "good-bill.pdf", "scanned-bill.pdf"]) {
     test(`${file} passes and links to the official portal`, async ({ page }) => {
       await open(page);
       await fillDetails(page);
