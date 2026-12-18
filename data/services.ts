@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { aadhaarGroupSchema, type AadhaarGroup, type AadhaarItemId } from "@/lib/data/aadhaar-schema";
 import { categorySchema, type CategorySlug, type ServiceCategory } from "@/lib/data/services-schema";
 
 /** Two-letter tile text: initials of the first two words, or the first two letters of a single word. */
@@ -71,3 +72,48 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = z.array(categorySchema).par
 export function getCategory(slug: CategorySlug): ServiceCategory {
   return SERVICE_CATEGORIES.find((c) => c.slug === slug)!;
 }
+
+// Aadhaar services menu (UIDAI groups, image 2). Only Update Address works; the rest
+// point to the stable UIDAI homepage (deep links currently live on a beta subdomain).
+const UIDAI = "https://uidai.gov.in/" as const;
+const official = (id: AadhaarItemId, extra: { inPerson?: true } = {}) => ({ id, officialUrl: UIDAI, ...extra });
+
+export const AADHAAR_GROUPS: AadhaarGroup[] = z.array(aadhaarGroupSchema).parse([
+  { id: "plan-enrolment", highlight: false, items: [official("book-appointment"), official("locate-centre")] },
+  {
+    id: "update-services",
+    highlight: true,
+    items: [
+      { id: "update-address", href: "/services/aadhaar/update-address" },
+      official("update-biometrics", { inPerson: true }),
+      official("update-dob"),
+      official("update-documents"),
+      official("update-email"),
+      official("update-mobile"),
+      official("update-name"),
+      official("report-death"),
+    ],
+  },
+  {
+    id: "get-aadhaar",
+    highlight: false,
+    items: [official("download-aadhaar"), official("download-ekyc"), official("order-pvc"), official("retrieve-uid")],
+  },
+  {
+    id: "keep-secure",
+    highlight: false,
+    items: [official("download-masked"), official("virtual-id"), official("lock-aadhaar"), official("lock-biometrics")],
+  },
+  {
+    id: "check-status",
+    highlight: false,
+    items: [
+      official("check-pvc-status"),
+      official("check-aadhaar-status"),
+      official("check-bank-seeding"),
+      official("check-email-mobile"),
+      official("check-update-status"),
+      official("check-grievance"),
+    ],
+  },
+]);

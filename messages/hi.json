@@ -122,5 +122,40 @@
       "environment-sustainability": "पर्यावरण और स्थिरता",
       "general-services": "सामान्य सेवाएँ"
     }
+  },
+  "aadhaar": {
+    "groups": {
+      "plan-enrolment": "नामांकन की योजना",
+      "update-services": "अपडेट सेवाएँ",
+      "get-aadhaar": "आधार प्राप्त करें",
+      "keep-secure": "आधार सुरक्षित रखें",
+      "check-status": "स्थिति जाँचें"
+    },
+    "items": {
+      "book-appointment": "अपॉइंटमेंट बुक करें",
+      "locate-centre": "नामांकन केंद्र खोजें",
+      "update-address": "पता अपडेट करें",
+      "update-biometrics": "बायोमेट्रिक अपडेट करें",
+      "update-dob": "जन्म तिथि अपडेट करें",
+      "update-documents": "दस्तावेज़ अपडेट करें",
+      "update-email": "ईमेल अपडेट करें",
+      "update-mobile": "मोबाइल नंबर अपडेट करें",
+      "update-name": "नाम अपडेट करें",
+      "report-death": "आधार निष्क्रिय करने हेतु मृत्यु की सूचना दें",
+      "download-aadhaar": "आधार डाउनलोड करें",
+      "download-ekyc": "ऑफ़लाइन e-KYC डाउनलोड करें",
+      "order-pvc": "आधार PVC कार्ड ऑर्डर करें",
+      "retrieve-uid": "आधार नंबर / EID / SID प्राप्त करें",
+      "download-masked": "मास्क्ड आधार डाउनलोड करें",
+      "virtual-id": "Virtual ID बनाएँ / प्राप्त करें",
+      "lock-aadhaar": "आधार लॉक / अनलॉक करें",
+      "lock-biometrics": "बायोमेट्रिक लॉक / अनलॉक करें",
+      "check-pvc-status": "आधार PVC कार्ड ऑर्डर की स्थिति जाँचें",
+      "check-aadhaar-status": "आधार की स्थिति जाँचें",
+      "check-bank-seeding": "बैंक सीडिंग की स्थिति जाँचें",
+      "check-email-mobile": "ईमेल / मोबाइल लिंक जाँचें",
+      "check-update-status": "नामांकन / अपडेट की स्थिति जाँचें",
+      "check-grievance": "शिकायत / फ़ीडबैक की स्थिति जाँचें"
+    }
   }
 }

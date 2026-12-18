@@ -122,5 +122,40 @@
       "environment-sustainability": "Environment & Sustainability",
       "general-services": "General Services"
     }
+  },
+  "aadhaar": {
+    "groups": {
+      "plan-enrolment": "Plan Enrolment",
+      "update-services": "Update Services",
+      "get-aadhaar": "Get Aadhaar",
+      "keep-secure": "Keep Aadhaar Secure",
+      "check-status": "Check Status"
+    },
+    "items": {
+      "book-appointment": "Book an Appointment",
+      "locate-centre": "Locate Enrolment Centre",
+      "update-address": "Update Address",
+      "update-biometrics": "Update Biometrics",
+      "update-dob": "Update Date of Birth",
+      "update-documents": "Update Documents",
+      "update-email": "Update Email",
+      "update-mobile": "Update Mobile Number",
+      "update-name": "Update Name",
+      "report-death": "Report Death for Deactivation of Aadhaar",
+      "download-aadhaar": "Download Aadhaar",
+      "download-ekyc": "Download Offline e-KYC",
+      "order-pvc": "Order Aadhaar PVC Card",
+      "retrieve-uid": "Retrieve Aadhaar Number / EID / SID",
+      "download-masked": "Download Masked Aadhaar",
+      "virtual-id": "Generate / Retrieve Virtual ID",
+      "lock-aadhaar": "Lock / Unlock Aadhaar",
+      "lock-biometrics": "Lock / Unlock Biometrics",
+      "check-pvc-status": "Check Aadhaar PVC Card Order Status",
+      "check-aadhaar-status": "Check Aadhaar Status",
+      "check-bank-seeding": "Check Bank Seeding Status",
+      "check-email-mobile": "Check Email / Mobile Link",
+      "check-update-status": "Check Enrolment / Update Status",
+      "check-grievance": "Check Grievance / Feedback Status"
+    }
   }
 }

@@ -122,5 +122,40 @@
       "environment-sustainability": "పర్యావరణం & సుస్థిరత",
       "general-services": "సాధారణ సేవలు"
     }
+  },
+  "aadhaar": {
+    "groups": {
+      "plan-enrolment": "నమోదు ప్రణాళిక",
+      "update-services": "అప్‌డేట్ సేవలు",
+      "get-aadhaar": "ఆధార్ పొందండి",
+      "keep-secure": "ఆధార్‌ను సురక్షితంగా ఉంచండి",
+      "check-status": "స్థితిని తనిఖీ చేయండి"
+    },
+    "items": {
+      "book-appointment": "అపాయింట్‌మెంట్ బుక్ చేయండి",
+      "locate-centre": "నమోదు కేంద్రాన్ని కనుగొనండి",
+      "update-address": "చిరునామా అప్‌డేట్ చేయండి",
+      "update-biometrics": "బయోమెట్రిక్స్ అప్‌డేట్ చేయండి",
+      "update-dob": "పుట్టిన తేదీ అప్‌డేట్ చేయండి",
+      "update-documents": "పత్రాలు అప్‌డేట్ చేయండి",
+      "update-email": "ఈమెయిల్ అప్‌డేట్ చేయండి",
+      "update-mobile": "మొబైల్ నంబర్ అప్‌డేట్ చేయండి",
+      "update-name": "పేరు అప్‌డేట్ చేయండి",
+      "report-death": "ఆధార్ నిష్క్రియం కోసం మరణాన్ని నివేదించండి",
+      "download-aadhaar": "ఆధార్ డౌన్‌లోడ్ చేయండి",
+      "download-ekyc": "ఆఫ్‌లైన్ e-KYC డౌన్‌లోడ్ చేయండి",
+      "order-pvc": "ఆధార్ PVC కార్డ్ ఆర్డర్ చేయండి",
+      "retrieve-uid": "ఆధార్ నంబర్ / EID / SID పొందండి",
+      "download-masked": "మాస్క్డ్ ఆధార్ డౌన్‌లోడ్ చేయండి",
+      "virtual-id": "Virtual ID సృష్టించండి / పొందండి",
+      "lock-aadhaar": "ఆధార్ లాక్ / అన్‌లాక్ చేయండి",
+      "lock-biometrics": "బయోమెట్రిక్స్ లాక్ / అన్‌లాక్ చేయండి",
+      "check-pvc-status": "ఆధార్ PVC కార్డ్ ఆర్డర్ స్థితిని తనిఖీ చేయండి",
+      "check-aadhaar-status": "ఆధార్ స్థితిని తనిఖీ చేయండి",
+      "check-bank-seeding": "బ్యాంక్ సీడింగ్ స్థితిని తనిఖీ చేయండి",
+      "check-email-mobile": "ఈమెయిల్ / మొబైల్ లింక్‌ను తనిఖీ చేయండి",
+      "check-update-status": "నమోదు / అప్‌డేట్ స్థితిని తనిఖీ చేయండి",
+      "check-grievance": "ఫిర్యాదు / అభిప్రాయ స్థితిని తనిఖీ చేయండి"
+    }
   }
 }
