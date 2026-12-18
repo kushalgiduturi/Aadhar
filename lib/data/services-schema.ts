@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "@/lib/data/zod";
 
 export const CATEGORY_SLUGS = [
   "utility-bill-payments",

@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "@/lib/data/zod";
 import { aadhaarGroupSchema, type AadhaarGroup, type AadhaarItemId } from "@/lib/data/aadhaar-schema";
 import { categorySchema, type CategorySlug, type ServiceCategory } from "@/lib/data/services-schema";
 

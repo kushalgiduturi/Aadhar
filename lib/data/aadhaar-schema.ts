@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "@/lib/data/zod";
 
 export const AADHAAR_GROUP_IDS = ["plan-enrolment", "update-services", "get-aadhaar", "keep-secure", "check-status"] as const;
 export type AadhaarGroupId = (typeof AADHAAR_GROUP_IDS)[number];

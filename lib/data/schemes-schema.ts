@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "@/lib/data/zod";
 
 export const STATE_SLUGS = [
   "tamil-nadu",

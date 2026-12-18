@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
+import { connection } from "next/server";
 import { fontVariables } from "@/app/fonts";
 import { NoticeBanner } from "@/components/layout/notice-banner";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -25,6 +26,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function LocaleLayout({ children }: LayoutProps<"/[locale]">) {
+  // Render per request so Next can stamp this request's CSP nonce on its scripts (plan ruling R1).
+  await connection();
   const locale = await getLocale();
   const common = await getTranslations("common");
   const notice = await getTranslations("notice");
