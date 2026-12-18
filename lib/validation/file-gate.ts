@@ -13,10 +13,11 @@ const EXTENSIONS: Record<string, FileKind> = {
   jpeg: "jpeg",
 };
 
-const MIME: Record<FileKind, string> = {
-  pdf: "application/pdf",
-  png: "image/png",
-  jpeg: "image/jpeg",
+/** Accepted MIME types per kind. Some browsers and older Windows report JPEGs as image/jpg or image/pjpeg. */
+const MIME: Record<FileKind, readonly string[]> = {
+  pdf: ["application/pdf"],
+  png: ["image/png"],
+  jpeg: ["image/jpeg", "image/jpg", "image/pjpeg"],
 };
 
 const MAGIC: Record<FileKind, number[]> = {
@@ -44,7 +45,7 @@ export function checkFile(input: {
   if (!kind) return { ok: false, reasonKey: "fileType" };
   if (input.size === 0) return { ok: false, reasonKey: "fileEmpty" };
   if (input.size > MAX_BYTES) return { ok: false, reasonKey: "fileSize" };
-  if (input.type !== "" && input.type.toLowerCase() !== MIME[kind]) {
+  if (input.type !== "" && !MIME[kind].includes(input.type.toLowerCase())) {
     return { ok: false, reasonKey: "fileMismatch" };
   }
   if (!startsWith(input.head, MAGIC[kind])) {

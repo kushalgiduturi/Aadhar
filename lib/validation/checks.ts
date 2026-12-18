@@ -49,6 +49,8 @@ export const checkResolution: Check = (facts) => {
 };
 
 export const checkText: Check = (facts) => {
+  // A timeout gets its own advice: the first run downloads the reading engine, so a slow connection is the usual cause.
+  if (facts.readError === "timeout") return fail("text", "readTimeout");
   if (facts.readError) return fail("text", "readFailed");
   const letters = facts.text.match(/\p{L}/gu)?.length ?? 0;
   return letters < MIN_LETTERS ? fail("text", "noText") : pass("text");

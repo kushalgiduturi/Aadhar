@@ -117,10 +117,16 @@ describe("checkText", () => {
     expect(checkText(imageFacts({ text: "a".repeat(20) }), INPUT).status).toBe("pass");
     expect(checkText(imageFacts({ text: "a".repeat(19) }), INPUT).status).toBe("fail");
   });
-  it("fails with readFailed when the adapter reported an error", () => {
-    for (const readError of ["pdf", "ocr", "timeout"] as const) {
+  it("fails with readFailed when the adapter reported a read error", () => {
+    for (const readError of ["pdf", "ocr"] as const) {
       expect(checkText(imageFacts({ readError }), INPUT)).toMatchObject({ status: "fail", reasonKey: "readFailed" });
     }
+  });
+  it("fails with readTimeout when the read ran out of time", () => {
+    expect(checkText(imageFacts({ readError: "timeout" }), INPUT)).toMatchObject({
+      status: "fail",
+      reasonKey: "readTimeout",
+    });
   });
 });
 

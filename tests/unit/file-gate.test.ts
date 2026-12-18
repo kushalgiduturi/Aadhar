@@ -28,6 +28,26 @@ describe("checkFile", () => {
     ).toEqual({ ok: true, kind: "jpeg" });
   });
 
+  it.each(["image/jpg", "image/pjpeg", "IMAGE/PJPEG"])("accepts a JPEG reported with the MIME alias %s", (type) => {
+    expect(checkFile({ name: "a.jpg", type, size: 1000, head: head(JPEG) })).toEqual({ ok: true, kind: "jpeg" });
+  });
+
+  it("still rejects PNG bytes sent as .jpg with a JPEG MIME alias", () => {
+    for (const type of ["image/jpg", "image/pjpeg"]) {
+      expect(checkFile({ name: "a.jpg", type, size: 1000, head: head(PNG) })).toEqual({
+        ok: false,
+        reasonKey: "fileMismatch",
+      });
+    }
+  });
+
+  it("does not accept a JPEG alias for a .png", () => {
+    expect(checkFile({ name: "a.png", type: "image/jpg", size: 1000, head: head(PNG) })).toEqual({
+      ok: false,
+      reasonKey: "fileMismatch",
+    });
+  });
+
   it("accepts a PDF", () => {
     expect(
       checkFile({ name: "a.pdf", type: "application/pdf", size: 1000, head: head(PDF) }),
