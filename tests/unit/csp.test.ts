@@ -51,12 +51,16 @@ describe("buildCsp", () => {
     expect(prod).not.toContain("'unsafe-inline'");
   });
 
-  it("adds only 'unsafe-eval' to script-src in development", () => {
+  it("in development, adds 'unsafe-eval' to script-src and lets Next's dev overlay inject styles", () => {
     const d = directives(dev);
-    expect(d.get("script-src")).toContain("'unsafe-eval'");
-    expect(dev).not.toContain("'unsafe-inline'");
-    const withoutEval = dev.replace(" 'unsafe-eval'", "");
-    expect(withoutEval).toBe(prod);
+    expect(d.get("script-src")).toEqual([...directives(prod).get("script-src")!, "'unsafe-eval'"]);
+    // The dev overlay (next-devtools) injects <style> tags without a nonce. With a nonce present,
+    // browsers ignore 'unsafe-inline', so the dev style-src drops the nonce.
+    expect(d.get("style-src")).toEqual(["'self'", "'unsafe-inline'"]);
+    expect(d.get("script-src")).not.toContain("'unsafe-inline'");
+    for (const [name, values] of directives(prod)) {
+      if (name !== "script-src" && name !== "style-src") expect(d.get(name), name).toEqual(values);
+    }
   });
 });
 

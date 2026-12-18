@@ -2,6 +2,7 @@ import path from "node:path";
 import { expect, test, type APIResponse, type Page } from "@playwright/test";
 import en from "../../messages/en.json";
 import hi from "../../messages/hi.json";
+import te from "../../messages/te.json";
 import { VENDOR_CSP } from "../../lib/security/csp";
 import { LOCALES, ROUTES, routeUrl } from "./helpers/routes";
 
@@ -98,6 +99,14 @@ test.describe("Security headers on every route", () => {
     { url: "/fr/services", lang: "en", heading: en.notFound.heading },
     { url: "/en/schemes/state/goa", lang: "en", heading: en.notFound.heading },
     { url: "/hi/schemes/state/goa", lang: "hi", heading: hi.notFound.heading },
+    // Dotted URLs: the proxy must still run for them (CSP header, unknown-param guard).
+    { url: "/en/schemes/state/goa.x", lang: "en", heading: en.notFound.heading },
+    { url: "/te/schemes/state/kerala.json", lang: "te", heading: te.notFound.heading },
+    { url: "/fr.x/services", lang: "en", heading: en.notFound.heading },
+    { url: "/fr.x", lang: "en", heading: en.notFound.heading },
+    { url: "/e.n/services", lang: "en", heading: en.notFound.heading },
+    { url: "/en/nope.txt", lang: "en", heading: en.notFound.heading },
+    { url: "/hi/nope.txt", lang: "hi", heading: hi.notFound.heading },
   ];
   for (const { url, lang, heading } of notFound) {
     test(`${url} still renders the not-found page with the security headers`, async ({ page }) => {
@@ -115,6 +124,30 @@ test.describe("Security headers on every route", () => {
       expect(csp.consoleErrors.filter((t) => !/404/.test(t))).toEqual([]);
     });
   }
+
+  test("a client cannot choose the 404 language with x-next-intl-locale", async ({ request }) => {
+    for (const url of ["/fr/x", "/fr/services", "/fr.x/services"]) {
+      const res = await request.get(url, { headers: { "x-next-intl-locale": "hi" } });
+      expect(res.status(), url).toBe(404);
+      const html = await res.text();
+      expect(html, url).toContain('<html lang="en"');
+      expect(html, url).toContain(en.notFound.heading);
+    }
+  });
+
+  test("the favicon and Next's static files still bypass the proxy", async ({ request, page }) => {
+    const favicon = await request.get("/favicon.ico");
+    expect(favicon.status()).toBe(200);
+    expect(favicon.headers()["content-security-policy"]).toBeUndefined();
+    const scripts: string[] = [];
+    page.on("response", (r) => {
+      if (r.url().includes("/_next/static/")) scripts.push(`${r.status()} ${r.headers()["content-security-policy"] ?? ""}`);
+    });
+    await page.goto("/en");
+    await page.waitForLoadState("networkidle");
+    expect(scripts.length).toBeGreaterThan(0);
+    for (const s of scripts) expect(s).toBe("200 ");
+  });
 
   const vendorFiles = [
     "/vendor/pdfjs/pdf.worker.min.mjs",

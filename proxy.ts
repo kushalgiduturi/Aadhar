@@ -1,7 +1,7 @@
 import createMiddleware from "next-intl/middleware";
 import { NextRequest, NextResponse } from "next/server";
 import { routing } from "./i18n/routing";
-import { hasUnknownParam, UNMATCHED_PATH } from "./lib/routing/unknown-params";
+import { hasUnknownParam, isSupportedLocale, UNMATCHED_PATH } from "./lib/routing/unknown-params";
 import { buildCsp, createNonce } from "./lib/security/csp";
 
 const intlMiddleware = createMiddleware(routing);
@@ -31,7 +31,7 @@ function route(request: NextRequest, requestHeaders: Headers): NextResponse {
   if (hasUnknownParam(pathname)) {
     // Unknown locale or state: 404 at the same URL. app/global-not-found.tsx reads the locale header.
     const first = pathname.split("/")[1] ?? "";
-    if ((routing.locales as readonly string[]).includes(first)) requestHeaders.set(LOCALE_HEADER, first);
+    if (isSupportedLocale(first)) requestHeaders.set(LOCALE_HEADER, first);
     return NextResponse.rewrite(new URL(UNMATCHED_PATH, request.url), { request: { headers: requestHeaders } });
   }
   const response = intlMiddleware(new NextRequest(request, { headers: requestHeaders }));
@@ -44,6 +44,9 @@ export default function proxy(request: NextRequest) {
   const csp = buildCsp(nonce, process.env.NODE_ENV === "development");
 
   const requestHeaders = new Headers(request.headers);
+  // The locale header is set by this proxy (or next-intl) from the URL only, never by the client,
+  // so a client cannot choose, for example, the language of the 404 page.
+  requestHeaders.delete(LOCALE_HEADER);
   requestHeaders.set("x-nonce", nonce);
   requestHeaders.set(CSP_HEADER, csp);
 
@@ -52,6 +55,9 @@ export default function proxy(request: NextRequest) {
   return response;
 }
 
+// Everything except Next's own files and the real static files in public/ (/vendor/*, /favicon.ico).
+// Dotted URLs such as /en/schemes/state/goa.x or /en/nope.txt must still get the CSP and the
+// unknown-param guard, so the matcher does not skip "any path with a dot".
 export const config = {
-  matcher: ["/((?!api|_next|_vercel|.*\\..*).*)"],
+  matcher: ["/((?!api/|_next/|_vercel/|vendor/|favicon\\.ico).*)"],
 };
