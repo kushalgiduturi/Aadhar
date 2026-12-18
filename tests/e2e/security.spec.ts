@@ -168,6 +168,24 @@ test.describe("Security headers on every route", () => {
   });
 });
 
+test.describe("Response header hygiene (security review)", () => {
+  test("L1: a hostile Host or X-Forwarded-Host is never echoed into the Link header", async ({ request }) => {
+    const hostile: Record<string, string>[] = [
+      { "x-forwarded-host": "evil.example", "x-forwarded-proto": "https" },
+      { host: "evil.example" },
+    ];
+    for (const headers of hostile) {
+      const res = await request.get("/en", { headers, maxRedirects: 0 }).catch(() => null);
+      if (!res) continue; // the client may refuse a forged Host; the X-Forwarded-Host case still runs
+      const all = JSON.stringify(res.headers());
+      expect(all, JSON.stringify(headers)).not.toContain("evil.example");
+      // Next still sends font preload Links; only the hreflang alternates built from the Host are gone.
+      expect(res.headers()["link"] ?? "").not.toContain("hreflang");
+    }
+  });
+
+});
+
 test.describe("No CSP violation while browsing", () => {
   for (const locale of LOCALES) {
     test(`/${locale}: every route loads and hydrates with zero violations`, async ({ page }) => {
