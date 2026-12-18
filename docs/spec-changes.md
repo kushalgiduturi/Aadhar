@@ -113,3 +113,12 @@ Sources, downloaded with the user's approval into a scratch folder and not commi
 | Rasterised PDF edge tolerance | A scanned PDF page rendered at 150 DPI passes the edge rule within 1% (1238 by 1754 px for a 594 by 842 pt page). Uploaded images keep the exact 1240 by 1754 px minimum. | A4 at 150 DPI lands exactly on the minimum, so a MediaBox of 595 by 842 or 594 by 841 pt failed by a pixel whatever the scan quality. |
 | Two-digit years | Dates such as 28/11/26 and 28-NOV-26 are read as 2000 to 2099. | Common on Indian bills and bank statements; a proof of address must be recent, so a 1900s reading is never useful. |
 | Read timeout reason | A validation that runs out of its 60 s budget says so (`readTimeout`) and suggests a faster connection, instead of the generic could-not-read reason. | The first run downloads about 8 MB of OCR engine and language data inside that budget. |
+
+## P6 decisions: search (2026-12-18)
+
+| Topic | Decision | Reason |
+|---|---|---|
+| Search acceptance example | Acceptance item 1 searches "Moovalur" instead of "Naan Mudhalvan". The search must also find "Aadhaar". | "Naan Mudhalvan" is not on myScheme. "Moovalur Ramamirtham Ammaiyar Higher Education Assurance Scheme" is in `data/schemes/tamil-nadu.json`. (R2) |
+| Search scope | The index holds scheme titles, service names and category names only. The 24 Aadhaar menu items are not indexed. Category names are matched in the page language; scheme titles and service names stay English. (R3) | Matches the spec; the menu items are reachable from the Aadhaar page. |
+| Result links | A service other than Aadhaar links to its category tab (`/services?category=<slug>`), never to a missing page. Scheme results open the myScheme page in a new tab. | No dead ends. |
+| Result count | Announced through a polite `role="status"` region, formatted from an ICU plural message with `intl-messageformat` (already a dependency of next-intl, now listed in `package.json`). | Server components cannot pass a formatting function to a client component, so the raw ICU string is passed instead. |

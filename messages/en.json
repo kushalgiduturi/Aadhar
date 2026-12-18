@@ -40,7 +40,18 @@
     "schemesCta": "Explore Schemes",
     "servicesTitle": "Government Services",
     "servicesBody": "Access integrated citizen workflows, utility bill payments, identity management, and statutory forms.",
-    "servicesCta": "Access Services"
+    "servicesCta": "Access Services",
+    "search": {
+      "placeholder": "Search for government schemes and services",
+      "inputLabel": "Search schemes, services and categories",
+      "idleHint": "Type at least 2 characters to search.",
+      "noResults": "No results found. Try a different word.",
+      "resultCount": "{count, plural, one {# result found} other {# results found}}",
+      "groupSchemes": "Schemes",
+      "groupServices": "Services",
+      "groupCategories": "Categories",
+      "clear": "Clear search"
+    }
   },
   "notFound": {
     "heading": "Page not found",

@@ -40,7 +40,18 @@
     "schemesCta": "योजनाएँ देखें",
     "servicesTitle": "सरकारी सेवाएँ",
     "servicesBody": "एकीकृत नागरिक सेवाएँ, उपयोगिता बिल भुगतान, पहचान प्रबंधन और वैधानिक फ़ॉर्म एक ही जगह।",
-    "servicesCta": "सेवाएँ देखें"
+    "servicesCta": "सेवाएँ देखें",
+    "search": {
+      "placeholder": "सरकारी योजनाएँ और सेवाएँ खोजें",
+      "inputLabel": "योजनाएँ, सेवाएँ और श्रेणियाँ खोजें",
+      "idleHint": "खोजने के लिए कम से कम 2 अक्षर लिखें।",
+      "noResults": "कोई परिणाम नहीं मिला। कोई दूसरा शब्द आज़माएँ।",
+      "resultCount": "{count, plural, one {# परिणाम मिला} other {# परिणाम मिले}}",
+      "groupSchemes": "योजनाएँ",
+      "groupServices": "सेवाएँ",
+      "groupCategories": "श्रेणियाँ",
+      "clear": "खोज साफ़ करें"
+    }
   },
   "notFound": {
     "heading": "पृष्ठ नहीं मिला",
