@@ -91,6 +91,8 @@
     }
   },
   "services": {
+    "comingSoon": "Coming Soon",
+    "comingSoonDescription": "Coming soon. This service is not available in the prototype.",
     "categories": {
       "utility-bill-payments": "Utility & Bill Payments",
       "mera-ration": "Mera Ration",

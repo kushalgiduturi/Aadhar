@@ -91,6 +91,8 @@
     }
   },
   "services": {
+    "comingSoon": "जल्द आ रहा है",
+    "comingSoonDescription": "जल्द आ रहा है। यह सेवा प्रोटोटाइप में उपलब्ध नहीं है।",
     "categories": {
       "utility-bill-payments": "उपयोगिता और बिल भुगतान",
       "mera-ration": "मेरा राशन",

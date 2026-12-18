@@ -91,6 +91,8 @@
     }
   },
   "services": {
+    "comingSoon": "త్వరలో వస్తుంది",
+    "comingSoonDescription": "త్వరలో వస్తుంది. ఈ సేవ ప్రోటోటైప్‌లో అందుబాటులో లేదు.",
     "categories": {
       "utility-bill-payments": "యుటిలిటీ & బిల్ చెల్లింపులు",
       "mera-ration": "మేరా రేషన్",
