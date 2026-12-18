@@ -89,5 +89,24 @@
       "workers": "Workers",
       "children": "Children"
     }
+  },
+  "services": {
+    "categories": {
+      "utility-bill-payments": "Utility & Bill Payments",
+      "mera-ration": "Mera Ration",
+      "transport": "Transport",
+      "health-wellness": "Health & Wellness",
+      "police-legal": "Police and Legal",
+      "education-skills-employment": "Education, Skills & Employment",
+      "travel": "Travel",
+      "e-district": "e-District",
+      "social-security-pensioners": "Social Security & Pensioners",
+      "bfsi": "BFSI",
+      "dbt": "Direct Benefit Transfer (DBT)",
+      "women-child-senior-citizens": "Women, Child & Senior Citizens",
+      "agriculture-rural-development": "Agriculture & Rural Development",
+      "environment-sustainability": "Environment & Sustainability",
+      "general-services": "General Services"
+    }
   }
 }

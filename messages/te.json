@@ -89,5 +89,24 @@
       "workers": "కార్మికులు",
       "children": "పిల్లలు"
     }
+  },
+  "services": {
+    "categories": {
+      "utility-bill-payments": "యుటిలిటీ & బిల్ చెల్లింపులు",
+      "mera-ration": "మేరా రేషన్",
+      "transport": "రవాణా",
+      "health-wellness": "ఆరోగ్యం & సంక్షేమం",
+      "police-legal": "పోలీస్ & న్యాయ సేవలు",
+      "education-skills-employment": "విద్య, నైపుణ్యాలు & ఉపాధి",
+      "travel": "ప్రయాణం",
+      "e-district": "ఈ-డిస్ట్రిక్ట్",
+      "social-security-pensioners": "సామాజిక భద్రత & పింఛనుదారులు",
+      "bfsi": "బ్యాంకింగ్, ఆర్థిక సేవలు & బీమా",
+      "dbt": "ప్రత్యక్ష ప్రయోజన బదిలీ (DBT)",
+      "women-child-senior-citizens": "మహిళలు, పిల్లలు & వృద్ధులు",
+      "agriculture-rural-development": "వ్యవసాయం & గ్రామీణాభివృద్ధి",
+      "environment-sustainability": "పర్యావరణం & సుస్థిరత",
+      "general-services": "సాధారణ సేవలు"
+    }
   }
 }

@@ -89,5 +89,24 @@
       "workers": "श्रमिक",
       "children": "बच्चे"
     }
+  },
+  "services": {
+    "categories": {
+      "utility-bill-payments": "उपयोगिता और बिल भुगतान",
+      "mera-ration": "मेरा राशन",
+      "transport": "परिवहन",
+      "health-wellness": "स्वास्थ्य और कल्याण",
+      "police-legal": "पुलिस और कानूनी",
+      "education-skills-employment": "शिक्षा, कौशल और रोज़गार",
+      "travel": "यात्रा",
+      "e-district": "ई-डिस्ट्रिक्ट",
+      "social-security-pensioners": "सामाजिक सुरक्षा और पेंशनभोगी",
+      "bfsi": "बैंकिंग, वित्त और बीमा",
+      "dbt": "प्रत्यक्ष लाभ अंतरण (DBT)",
+      "women-child-senior-citizens": "महिला, बाल और वरिष्ठ नागरिक",
+      "agriculture-rural-development": "कृषि और ग्रामीण विकास",
+      "environment-sustainability": "पर्यावरण और स्थिरता",
+      "general-services": "सामान्य सेवाएँ"
+    }
   }
 }
