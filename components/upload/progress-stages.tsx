@@ -16,7 +16,7 @@ export function ProgressStages({ stage, headingRef }: ProgressStagesProps) {
   const current = STAGES.indexOf(stage);
 
   return (
-    <div className="flex flex-col gap-4" aria-busy="true">
+    <div className="flex flex-col gap-4">
       <h2 ref={headingRef} tabIndex={-1} className="text-2xl font-bold text-brand-900">
         {t("heading")}
       </h2>

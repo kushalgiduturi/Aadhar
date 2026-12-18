@@ -111,6 +111,18 @@ describe("UploadFlow upload step", () => {
     expect(extract).toHaveBeenCalledTimes(1);
   });
 
+  it("announces stages through a polite live region that is never stuck busy", async () => {
+    const extract = vi.fn<ExtractFn>(() => new Promise(() => undefined));
+    const { user } = renderFlow(extract);
+    await fillDetails(user);
+    await user.upload(fileInput(), pngFile());
+    await user.click(await screen.findByRole("button", { name: u.file.validate }));
+    const heading = await screen.findByRole("heading", { name: u.progress.heading });
+    expect(document.querySelector('[aria-live="polite"]')).not.toBeNull();
+    // The progress view is unmounted when done, so aria-busy would never turn false.
+    expect(heading.closest("[aria-busy]")).toBeNull();
+  });
+
   it("runs once even when two clicks land before React re-renders", async () => {
     const extract = vi.fn<ExtractFn>(() => new Promise(() => undefined));
     const { user } = renderFlow(extract);
@@ -214,7 +226,7 @@ describe("flowReducer", () => {
 describe("upload messages", () => {
   const reasonKeys = [
     "ok", "fileType", "fileSize", "fileMismatch", "fileEmpty", "pdfEncrypted", "pdfTooManyPages",
-    "lowDpi", "blurry", "readFailed", "noText", "nameMismatch", "noPin", "noAddressKeyword",
+    "lowDpi", "blurry", "readFailed", "readTimeout", "noText", "nameMismatch", "noPin", "noAddressKeyword",
     "docTypeMismatch", "noDate", "tooOld", "notRequired", "noSignature", "skippedFormat", "skippedText",
   ];
   it.each([["en", en], ["hi", hi], ["te", te]] as const)("%s translates every reasonKey, check and stage", (_, m) => {
@@ -226,6 +238,28 @@ describe("upload messages", () => {
   it("uses the spec's exact English reasons", () => {
     expect(en.upload.reasons.nameMismatch).toBe("Document name does not match citizen record");
     expect(en.upload.reasons.lowDpi).toContain("Image resolution below 300 DPI (illegible)");
+    expect(en.upload.reasons.readTimeout).toMatch(/connection/i);
+  });
+
+  it.each([["en", en], ["hi", hi], ["te", te]] as const)(
+    "%s lowDpi states the 150 DPI minimum next to the measured dpi",
+    (_, m) => {
+      expect(m.upload.reasons.lowDpi).toContain("150 DPI");
+      expect(m.upload.reasons.lowDpi).toContain("{dpi} DPI");
+      expect(m.upload.reasons.lowDpi.indexOf("150 DPI")).toBeGreaterThan(m.upload.reasons.lowDpi.indexOf("300 DPI"));
+    },
+  );
+
+  it.each([["en", en], ["hi", hi], ["te", te]] as const)(
+    "%s name hint asks for the name as printed on the document, not the Aadhaar card",
+    (_, m) => {
+      expect(m.upload.details.nameHint).not.toMatch(/Aadhaar|आधार|ఆధార్/);
+      expect(m.upload.details.nameHint).toMatch(/English|अंग्रेज़ी|ఇంగ్లీష్/);
+    },
+  );
+
+  it("uses grammatical Hindi for the dropzone privacy line", () => {
+    expect(hi.upload.dropzone.privacy).toContain("इसे कभी अपलोड नहीं किया जाता, न सहेजा जाता है, न कहीं भेजा जाता है।");
     expect(en.upload.checks.signature).toBe("Signature (heuristic)");
     expect(en.upload.result.simulated).toBe("Simulated validation, not an official UIDAI verification.");
   });
