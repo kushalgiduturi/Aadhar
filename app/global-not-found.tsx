@@ -19,7 +19,8 @@ import "./globals.css";
  */
 const MESSAGES: Record<Locale, typeof en> = { en, hi, te };
 
-// Set by next-intl's proxy for URLs with a supported locale prefix.
+// Set by next-intl's proxy for URLs with a supported locale prefix, and by our own rewrite to
+// the unmatched path (proxy.ts) so guarded unknown URLs keep their locale.
 async function requestLocale(): Promise<Locale> {
   const value = (await headers()).get("x-next-intl-locale");
   return hasLocale(routing.locales, value) ? value : routing.defaultLocale;

@@ -25,14 +25,16 @@ Deviations from `docs/spec.md` (the docx). Each entry: what, why, source.
 | Topic | Decision | Reason |
 |---|---|---|
 | Deploy target | Vercel (Node server). Static export is not possible. | `proxy.ts` (locale routing) and the server-rendered 404 need a server. |
-| Cache Components | Off (`cacheComponents`, `partialPrefetching` removed from the scaffold) | Under it, request-time 404s stream an empty 200 shell, and its resume scripts complicate a strict CSP. Locale pages stay static (SSG). |
+| Cache Components | Off (`cacheComponents`, `partialPrefetching` removed from the scaffold) | Under it, request-time 404s stream an empty 200 shell, and its resume scripts complicate a strict CSP. Locale pages now render per request so Next can stamp the CSP nonce (ruling R1, see the P6 section). |
 | 404 handling | Every dynamic segment sets `dynamicParams = false`; unknown URLs reach `app/global-not-found.tsx`, which is server-rendered and localized from next-intl's `x-next-intl-locale` header. | Next 16 cannot server-render a segment `not-found.tsx` under a dynamic root layout (`app/[locale]`). |
 | Language switcher | Three links (English, हिंदी, తెలుగు) instead of a select. | A select that navigates on change fails WCAG 3.2.2 On Input. |
 | Cookies | `localeCookie: false`, `localeDetection: false`. `/` always goes to `/en`. | Project rule: no cookies. |
 
-### Open decision for P6: Content Security Policy
+### Resolved in P6: Content Security Policy (nonce, option 1)
 
-App Router pages always carry inline bootstrap scripts (`self.__next_f.push(...)`), so `script-src 'self'` alone breaks hydration. Options, to choose in P6:
+**Resolved:** option 1 (nonce-based CSP set in `proxy.ts`) was chosen. See the P6 section below for the final policy and its consequences.
+
+App Router pages always carry inline bootstrap scripts (`self.__next_f.push(...)`), so `script-src 'self'` alone breaks hydration. Options that were considered:
 
 1. **Nonce-based CSP set in `proxy.ts`** (Next's documented pattern). Strict, but forces every page to render per request (no SSG).
 2. **Hash-based CSP** (`experimental.sri` plus hashes of the inline scripts). Keeps static pages; more build complexity.
@@ -67,7 +69,7 @@ Tamil Nadu (spec section 3.3) checked one by one on myScheme search:
 | Dr. Dharmambal Widow Remarriage | Found as "...Widow Remarriage Assistance Scheme-I" | (kept, myScheme title) |
 | Free Laptop Distribution | Not on myScheme | Unemployed Youth Employment Generation Programme |
 
-**Impact on acceptance item 1:** PROMPT.md expects landing search to find "Naan Mudhalvan", but it is not on myScheme and cannot be shown without inventing it. P6 needs a decision: change that test term (for example to "Pudhumai Penn" via the scheme's alias, or "Moovalur").
+**Impact on acceptance item 1:** PROMPT.md expects landing search to find "Naan Mudhalvan", but it is not on myScheme and cannot be shown without inventing it. **Resolved by R2 (P6):** the acceptance search term is now "Moovalur" (see the P6 section). Options considered: change that test term (for example to "Pudhumai Penn" via the scheme's alias, or "Moovalur").
 
 ## P4 decisions (2026-12-18)
 

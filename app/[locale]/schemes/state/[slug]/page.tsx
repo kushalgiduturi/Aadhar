@@ -9,8 +9,9 @@ import { countKeys } from "@/lib/data/count-keys";
 import { getStateSchemes, isStateSlug } from "@/lib/data/schemes";
 import { STATE_SLUGS, type StateSlug } from "@/lib/data/schemes-schema";
 
-// Only the 7 listed states/UTs exist; other slugs fall through to
-// app/global-not-found.tsx (see CLAUDE.md). Never call notFound() here.
+// Only the 7 listed states/UTs exist. Unknown slugs never reach this page: the proxy guard
+// (lib/routing/unknown-params.ts, GUARDS) rewrites them to app/global-not-found.tsx, because
+// dynamicParams = false alone would 500 with per-request rendering. Never call notFound() here.
 export const dynamicParams = false;
 
 export function generateStaticParams() {

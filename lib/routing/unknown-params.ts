@@ -2,8 +2,9 @@ import { routing } from "@/i18n/routing";
 import { STATE_SLUGS } from "@/lib/data/schemes-schema";
 
 /**
- * A path that no route can match: under [locale], a folder starting with "_" is private in the App
- * Router, so it is never a page. Next answers it with app/global-not-found.tsx and a 404.
+ * A URL path that cannot match any route: under [locale], a path segment starting with "_" is
+ * never routed (it is a URL path, not a folder on disk). Next answers it with
+ * app/global-not-found.tsx and a 404.
  */
 export const UNMATCHED_PATH = "/_/_unmatched";
 

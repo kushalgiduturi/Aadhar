@@ -43,7 +43,7 @@
 - A query that matches nothing shows a "no results" message announced politely, and focus stays in the input.
 - Hindi and Telugu pages: searching an English scheme title works (data is English); category names are matched in the page language.
 - A result for a non-Aadhaar service must not look clickable into a dead end: it links to its category tab, never to a missing page.
-- The CSP must not break the OCR path: a full upload with a scanned image under the production build must still pass, with only the one known `new Function` violation from tesseract tolerated.
+- The CSP must not break the OCR path: a full upload with a scanned image under the production build must still pass, with zero violations (no tesseract `new Function` violation is observed now).
 - Pages under the nonce CSP must still hydrate: the language switcher, category pills and upload flow work with no CSP violation on any route.
 - A 404 URL (`/en/nope`, `/fr/x`) still renders `global-not-found` under the new headers.
 
@@ -159,16 +159,16 @@
 
 **Interfaces:**
 - Produces: `buildCsp(nonce: string, isDev: boolean): string` (single line, directives joined by `; `).
-- Consumes: the existing `proxy.ts` default export (keep its locale logic and matcher).
+- Consumes: the existing `proxy.ts` default export (keep its locale logic). Outcome: the matcher was widened during Task 5 (L2) so dotted URLs, `/api`, `/_vercel` and non-static `/_next` paths also carry the CSP; only `_next/static`, `_next/image`, the HMR socket, `/vendor/` and `favicon.ico` are excluded.
 
 - [ ] **Step 1: Write failing unit tests** (`csp.test.ts`): the production string contains every directive in Global Constraints with the given nonce twice (script and style), contains `'wasm-unsafe-eval'`, and does not contain `'unsafe-eval'` or `'unsafe-inline'`; the dev string adds `'unsafe-eval'` only.
 - [ ] **Step 2: Run to verify failure.** Run: `npx vitest run tests/unit/csp.test.ts`. Expected: FAIL.
 - [ ] **Step 3: Implement `buildCsp`**, then update `proxy.ts`: generate the nonce with `crypto.randomUUID()` base64, set `Content-Security-Policy` and `x-nonce` on the request headers passed to `NextResponse.next` / the intl response, and set `Content-Security-Policy` on the response. Keep the unsupported-locale-like branch working. In `app/[locale]/layout.tsx` call `await connection()` from `next/server` so pages render per request and receive the nonce.
-- [ ] **Step 4: Static headers in `next.config.ts`** via `headers()`: for `/:path*` set `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()`, `Cross-Origin-Opener-Policy: same-origin`. For `/vendor/:path*` add `Cross-Origin-Resource-Policy: same-origin` and a long `Cache-Control` (the files are versioned by the copy script, so confirm they are safe to cache; if not, skip the cache header and note why in the commit).
+- [ ] **Step 4: Static headers in `next.config.ts`** via `headers()`: for `/:path*` set `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()` (`interest-cohort=()` was dropped in Task 5: browsers no longer recognise it and log a console warning), `Cross-Origin-Opener-Policy: same-origin`. For `/vendor/:path*` add `Cross-Origin-Resource-Policy: same-origin` and a long `Cache-Control` (the files are versioned by the copy script, so confirm they are safe to cache; if not, skip the cache header and note why in the commit).
 - [ ] **Step 5: Write the e2e** (`security.spec.ts`):
   - Every route in `ROUTES` for each locale responds with `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy` and a CSP whose nonce differs between two requests.
   - A listener on `securitypolicyviolation` and console errors shows zero violations while visiting every route and switching language.
-  - The full upload flow with the scanned-image fixture passes under the CSP; the only violation tolerated is the one tesseract `new Function` report (assert the count is at most one and its `blockedURI` / `violatedDirective` are `script-src`). If more appear, treat it as a failure to fix.
+  - The full upload flow with the scanned-image fixture passes under the CSP; no tesseract `new Function` violation is observed with the current build, so zero violations are tolerated. Any violation is a failure to fix.
   - `/en/nope` and `/fr/x` still render the not-found page, with the security headers.
   - `/vendor/pdfjs/...` and the tesseract worker files respond 200 with `X-Content-Type-Options: nosniff`.
 - [ ] **Step 6: Run everything.** Run: `npm test`, `npx tsc --noEmit`, `npm run lint`, `npx playwright test`. Expected: all green. If hydration fails, fix by the guide's pattern, never by adding `'unsafe-inline'`.
@@ -190,6 +190,6 @@
 
 ## Self-review notes
 
-- Spec coverage: search (Tasks 1, 2), acceptance 1 with the R2 term (Task 2), acceptance 8 and keyboard, focus, contrast, reduced motion, reflow (Task 3), strict CSP, XFO DENY, Referrer-Policy, Permissions-Policy and the review (Tasks 4, 5). Acceptance 9 is already covered by `i18n.spec.ts`; Task 3 adds locale sweeps.
+- Spec coverage: search (Tasks 1, 2), acceptance 1 with the R2 term (Task 2), acceptance 8 and keyboard, focus, contrast, reduced motion, reflow (Task 3), strict CSP, XFO DENY, Referrer-Policy, Permissions-Policy and the review (Tasks 4, 5). Acceptance 9 is only partly covered: `i18n.spec.ts` checks the `html lang` attribute, and Task 3 adds locale sweeps. Full acceptance 9 coverage is deferred to P7.
 - Type consistency: `SearchDoc`, `SearchResults`, `buildCsp` are named the same in every task.
 - Left for P7: README, the final acceptance suite pass, and the deploy.
