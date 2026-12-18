@@ -22,3 +22,26 @@ template in Playwright's Chromium, offline. Do not edit these files by hand.
 | `low-res-bill.png` | 46 KB | FAIL resolution (below 150 DPI): 620 by 877 px, A4 at 75 DPI. |
 | `no-signature-bill.png` | 103 KB | FAIL signature (heuristic): no blue ink in the lower third; every other check passes. |
 | `scanned-bill.pdf` | 94 KB | PASS: the good PNG embedded as a full-page image, no text layer; read by rasterising page 1 at 150 DPI and OCR. |
+
+## Measured metrics and thresholds (Task 5, 2026-12-18)
+
+Measured in Chromium through the upload page (`blurScore` is the Laplacian variance of the
+grey raster, at most 2000 px a side; `inkRatioLowerThird` is the share of blue-to-violet pen-ink
+pixels in the lower third of page 1). Re-measure if the fixtures are regenerated, and move the
+e2e clock in `tests/e2e/upload.spec.ts` (`NOW`) to the new generation date plus 1 day.
+
+| File | blurScore | inkRatioLowerThird |
+| --- | --- | --- |
+| `good-bill.png` | 1972.9 | 0.00935 |
+| `good-bill.pdf` | n/a (text layer) | 0.00934 |
+| `scanned-bill.pdf` | 1573.9 | 0.00930 |
+| `blurry-bill.png` | 1.1 | 0.00108 |
+| `wrong-name-bill.png` | 1969.5 | 0.00935 |
+| `old-bill.png` | 1965.3 | 0.00935 |
+| `low-res-bill.png` | 5396.1 | 0.00899 |
+| `no-signature-bill.png` | 1855.5 | 0 |
+
+Thresholds in `lib/validation/thresholds.ts`: `BLUR_MIN = 100` (passing minimum 1573.9, failing
+1.1) and `INK_MIN = 0.002` (passing minimum 0.00899, failing 0). Both separate every fixture with a
+wide margin. They stay below the arithmetic midpoints (787 and 0.0045) on purpose: a real phone
+photo of a document is softer than these renders, and a real signature can be thinner.

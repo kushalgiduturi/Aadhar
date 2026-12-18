@@ -191,5 +191,121 @@
       "property-tax": "Property tax receipt (not older than 1 year)",
       "rent-agreement": "Rent, lease, or leave and licence agreement (registered or unregistered)"
     }
+  },
+  "upload": {
+    "breadcrumb": "Upload document",
+    "heading": "Upload proof of address",
+    "intro": "Three steps: your details, your document, and the result. The check runs entirely in this browser.",
+    "stepsLabel": "Upload progress",
+    "steps": {
+      "details": "Details",
+      "upload": "Upload",
+      "result": "Result"
+    },
+    "stepStatus": {
+      "done": "completed"
+    },
+    "details": {
+      "heading": "Step 1: Your details",
+      "nameLabel": "Name as on Aadhaar",
+      "nameHint": "Type your name exactly as it is printed on your Aadhaar card. It is kept only in this browser tab.",
+      "nameError": "Enter your name as on Aadhaar.",
+      "typeLabel": "Document type",
+      "typePlaceholder": "Select a document type",
+      "typeError": "Select the type of document you will upload.",
+      "next": "Next"
+    },
+    "docTypes": {
+      "passport": "Passport",
+      "bank-statement": "Bank statement",
+      "voter-id": "Voter ID card",
+      "ration-card": "Ration card",
+      "utility-bill": "Utility bill",
+      "property-tax": "Property tax receipt",
+      "rent-agreement": "Rent agreement"
+    },
+    "dropzone": {
+      "heading": "Step 2: Upload your document",
+      "prompt": "Drag and drop your file here, or",
+      "browse": "Browse files",
+      "limits": "Accepted formats: PDF, JPG, JPEG or PNG. Maximum size 5 MB. A PDF can have up to 5 pages.",
+      "privacy": "Your file stays in this browser. It is never uploaded, stored or sent anywhere.",
+      "back": "Back to details"
+    },
+    "file": {
+      "selected": "Selected file",
+      "previewAlt": "Preview of {name}",
+      "pdfPreview": "First page of {name}",
+      "previewUnavailable": "A preview is not available for this file.",
+      "sizeKb": "{size} KB",
+      "sizeMb": "{size} MB",
+      "remove": "Delete / Re-select",
+      "validate": "Validate Document"
+    },
+    "progress": {
+      "heading": "Step 3: Checking your document",
+      "hint": "This can take up to a minute. Please keep this page open.",
+      "stages": {
+        "format": "Checking format",
+        "legibility": "Checking legibility",
+        "text": "Reading text",
+        "name": "Matching name",
+        "signature": "Checking signature"
+      },
+      "status": {
+        "done": "done",
+        "current": "in progress",
+        "pending": "waiting"
+      }
+    },
+    "result": {
+      "passHeading": "Document verified",
+      "passText": "Your Proof of Address document has been verified. Structure, signature, and legibility criteria satisfied.",
+      "nextSteps": "Next steps: complete the real address update and pay the ₹75 fee on the official UIDAI portal. This prototype does not submit anything.",
+      "continue": "Continue on official UIDAI portal",
+      "failHeading": "Validation failed",
+      "failIntro": "Your document did not pass these checks:",
+      "simulated": "Simulated validation, not an official UIDAI verification.",
+      "reupload": "Re-upload Document",
+      "allChecks": "All checks",
+      "status": {
+        "pass": "passed",
+        "fail": "failed",
+        "skipped": "skipped"
+      }
+    },
+    "checks": {
+      "format": "File format",
+      "resolution": "Resolution and legibility",
+      "text": "Text extraction",
+      "name": "Name match",
+      "address": "Address",
+      "docType": "Document type",
+      "recency": "Document date",
+      "signature": "Signature (heuristic)"
+    },
+    "reasons": {
+      "ok": "Passed.",
+      "fileType": "This file type is not allowed. Choose a PDF, JPG, JPEG or PNG file.",
+      "fileSize": "This file is larger than 5 MB. Choose a smaller file.",
+      "fileMismatch": "The file content does not match its type. Choose a real PDF, JPG or PNG file.",
+      "fileEmpty": "This file is empty.",
+      "pdfEncrypted": "The PDF is password protected. Upload a copy without a password.",
+      "pdfTooManyPages": "The PDF has more than {max} pages.",
+      "lowDpi": "Image resolution below 300 DPI (illegible). This scan is about {dpi} DPI.",
+      "blurry": "The scan is blurry and illegible. Scan the document again in sharp focus.",
+      "readFailed": "We could not read the document. Try again, or upload a clearer file.",
+      "noText": "Too little text was found on the document.",
+      "nameMismatch": "Document name does not match citizen record",
+      "noPin": "No 6-digit PIN code was found in the address.",
+      "noAddressKeyword": "No address words (such as Road, Street, Nagar or Colony) were found.",
+      "docTypeMismatch": "The document does not look like the selected type ({type}).",
+      "noDate": "No date was found on the document.",
+      "tooOld": "The document is older than 3 months (latest date found: {date}).",
+      "notRequired": "Not required for this document type.",
+      "noSignature": "Missing applicant signature on page 1",
+      "skippedFormat": "Not checked, because the file format check failed.",
+      "skippedText": "Not checked, because no text could be read."
+    }
   }
 }
