@@ -146,11 +146,12 @@
         "details": "Verify fee/SLA and PoA list on uidai.gov.in; badges, 2 options, PoA accordion",
         "testStrategy": "",
         "priority": "high",
-        "status": "pending",
+        "status": "done",
         "dependencies": [
           "10"
         ],
-        "subtasks": []
+        "subtasks": [],
+        "updatedAt": "2026-12-18T08:12:01.049Z"
       },
       {
         "id": "12",
@@ -159,11 +160,12 @@
         "details": "MIME + magic bytes, 5MB cap, extension allowlist; reject docx, renamed exe, oversize",
         "testStrategy": "",
         "priority": "high",
-        "status": "pending",
+        "status": "done",
         "dependencies": [
           "1"
         ],
-        "subtasks": []
+        "subtasks": [],
+        "updatedAt": "2026-12-18T08:14:18.759Z"
       },
       {
         "id": "13",
@@ -172,11 +174,12 @@
         "details": "8 checks as pure functions with fixtures in tests/fixtures; every failure branch tested",
         "testStrategy": "",
         "priority": "high",
-        "status": "pending",
+        "status": "done",
         "dependencies": [
           "12"
         ],
-        "subtasks": []
+        "subtasks": [],
+        "updatedAt": "2026-12-18T08:23:43.013Z"
       },
       {
         "id": "14",
@@ -185,11 +188,12 @@
         "details": "Worker, wasm, eng+hin traineddata in /public, lazy loaders, Web Worker OCR",
         "testStrategy": "",
         "priority": "high",
-        "status": "pending",
+        "status": "done",
         "dependencies": [
           "13"
         ],
-        "subtasks": []
+        "subtasks": [],
+        "updatedAt": "2026-12-18T08:43:05.371Z"
       },
       {
         "id": "15",
@@ -198,12 +202,13 @@
         "details": "Details step (name + doc type), dropzone + preview + delete, staged progress, FAIL/PASS states, Re-upload reset, hi/te strings",
         "testStrategy": "",
         "priority": "high",
-        "status": "pending",
+        "status": "done",
         "dependencies": [
           "11",
           "14"
         ],
-        "subtasks": []
+        "subtasks": [],
+        "updatedAt": "2026-12-18T09:06:24.574Z"
       },
       {
         "id": "16",
@@ -276,9 +281,9 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-18T04:53:47.305Z",
+      "lastModified": "2026-12-18T09:06:24.575Z",
       "taskCount": 20,
-      "completedCount": 10,
+      "completedCount": 15,
       "tags": [
         "master"
       ]
