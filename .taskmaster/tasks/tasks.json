@@ -132,11 +132,12 @@
         "details": "5 groups / 24 items, Update Services highlighted, only Update Address active, official UIDAI link icons, biometrics note",
         "testStrategy": "",
         "priority": "high",
-        "status": "pending",
+        "status": "done",
         "dependencies": [
           "4"
         ],
-        "subtasks": []
+        "subtasks": [],
+        "updatedAt": "2026-12-18T04:53:47.304Z"
       },
       {
         "id": "11",
@@ -275,9 +276,9 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-18T04:22:02.007Z",
+      "lastModified": "2026-12-18T04:53:47.305Z",
       "taskCount": 20,
-      "completedCount": 9,
+      "completedCount": 10,
       "tags": [
         "master"
       ]
