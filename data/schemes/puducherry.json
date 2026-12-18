@@ -1,0 +1,109 @@
+{
+  "fetchedAt": "2026-12-18",
+  "jurisdiction": "puducherry",
+  "name": "Puducherry",
+  "liveCount": 272,
+  "countSource": "live",
+  "schemes": [
+    {
+      "title": "Balika Samrithi Yojana",
+      "ministry": "Department of Women & Child Development, Government of Puducherry",
+      "summary": "A ₹500 savings certificate to support the well-being and nutrition of girl children.",
+      "tags": [
+        "children",
+        "women"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/bsy-pudu"
+    },
+    {
+      "title": "Educational Allowances to the Children of Widows",
+      "ministry": "Department of Women & Child Development, Government of Puducherry",
+      "summary": "₹25 to ₹125 towards textbooks and notebooks for children of widows.",
+      "tags": [
+        "children",
+        "education"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/eacw"
+    },
+    {
+      "title": "Grant of Subsidy for Procurement of Vehicle",
+      "ministry": "Government of Puducherry",
+      "summary": "50% subsidy, up to ₹75,000, for fishers buying a small goods carrier to move their catch.",
+      "tags": [
+        "fishers"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/gspv"
+    },
+    {
+      "title": "Subsidy for the Purchase of Wooden/Fiber Reinforced Plastic/Steel Mechanised Boats",
+      "ministry": "Government of Puducherry",
+      "summary": "50% subsidy, up to ₹7.5 lakh, for fishers buying bank-financed mechanised boats.",
+      "tags": [
+        "fishers",
+        "entrepreneurs"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/spwfrpsmb-faascdmf"
+    },
+    {
+      "title": "Grant Of Retention Scholarship to Scheduled Caste Girl Students",
+      "ministry": "Adi Dravidar Welfare Department, Government of Puducherry",
+      "summary": "Yearly scholarship that helps Scheduled Caste girls stay in school.",
+      "tags": [
+        "students",
+        "women",
+        "sc-st"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/grsscgs"
+    },
+    {
+      "title": "Financial Assistance to Poor Scheduled Caste People Suffering From Prolonged Diseases",
+      "ministry": "Adi Dravidar Welfare Department, Government of Puducherry",
+      "summary": "₹500 a month for poor Scheduled Caste people living with a long-term illness.",
+      "tags": [
+        "health",
+        "sc-st",
+        "bpl"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/fapscpspi"
+    },
+    {
+      "title": "Supply of Prosthetic Appliances to Differently Abled Persons",
+      "ministry": "Department of Social Welfare, Government of Puducherry",
+      "summary": "Free calipers, crutches, wheelchairs, hearing aids and other aids for persons with disabilities.",
+      "tags": [
+        "disability"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/spadap"
+    },
+    {
+      "title": "Award of Pre-matric Scholarship to the Students Whose Parents Are Engaged in Unclean Occupation",
+      "ministry": "Adi Dravidar Welfare Department, Government of Puducherry",
+      "summary": "₹1,850 a year for school students whose parents work in unclean occupations.",
+      "tags": [
+        "students",
+        "education"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/apmsspeuo"
+    },
+    {
+      "title": "Medical Camps (Allopathy and Indian systems of Medicine) under Grant-in-Aid to Pondicherry Society for the Care of the Aged (PONCARE)",
+      "ministry": "Government of Puducherry",
+      "summary": "Free health check-ups, medicines and doctor talks for elderly people through PONCARE camps.",
+      "tags": [
+        "senior-citizens",
+        "health"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/mcacism-giapsca"
+    },
+    {
+      "title": "Award of Cash Incentive to the Toppers at Regional Level and Students Scoring Centum in the Subjects Involving Theory in Secondary School Leaving Certificate/Secondary School Certificate/Intermediate/Higher Secondary Public Examinations in Government Schools in the Union Territory of Puducherry",
+      "ministry": "Government of Puducherry",
+      "summary": "Cash awards for top regional rankers and centum scorers in public exams from government schools.",
+      "tags": [
+        "students",
+        "education"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/acitrlsscstsslcsscihspegsutp"
+    }
+  ]
+}

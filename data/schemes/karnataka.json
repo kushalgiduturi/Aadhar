@@ -1,0 +1,109 @@
+{
+  "fetchedAt": "2026-12-18",
+  "jurisdiction": "karnataka",
+  "name": "Karnataka",
+  "liveCount": 56,
+  "countSource": "live",
+  "schemes": [
+    {
+      "title": "Udyogini Scheme",
+      "ministry": "Government of Karnataka",
+      "summary": "Subsidised bank loans for women setting up small businesses, with higher support for SC and ST women.",
+      "tags": [
+        "women",
+        "entrepreneurs",
+        "sc-st"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/us"
+    },
+    {
+      "title": "Pension Scheme (K.B.O.C.W.W.B)",
+      "ministry": "BOCW Welfare Board, Department of Labour, Government of Karnataka",
+      "summary": "Monthly pension of up to ₹3,000 for registered construction workers in old age.",
+      "tags": [
+        "workers",
+        "senior-citizens"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/kbocwwb"
+    },
+    {
+      "title": "Skill Development Training Karnataka",
+      "ministry": "Social Welfare Department, Government of Karnataka",
+      "summary": "Footwear and leather goods training for artisans, with a ₹6,000 stipend, tool kit and stitching machine.",
+      "tags": [
+        "skills",
+        "sc-st",
+        "workers"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/sdtk"
+    },
+    {
+      "title": "Overseas Educational Loan Scheme",
+      "ministry": "Minorities Welfare Department, Government of Karnataka",
+      "summary": "Interest-free loan of up to ₹20 lakh for minority students going abroad for higher studies.",
+      "tags": [
+        "students",
+        "education"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/oels"
+    },
+    {
+      "title": "Interest Subvention Scheme",
+      "ministry": "Government of Karnataka",
+      "summary": "Interest subsidy on bank loans for profit-making micro and small manufacturing enterprises.",
+      "tags": [
+        "entrepreneurs"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/iss"
+    },
+    {
+      "title": "Charmashilpa Scheme",
+      "ministry": "Government of Karnataka",
+      "summary": "₹10 lakh per unit, half as subsidy, for leather artisan groups to set up mechanised production.",
+      "tags": [
+        "workers",
+        "entrepreneurs"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/cs"
+    },
+    {
+      "title": "Incentive For The Simple Marriage",
+      "ministry": "Social Welfare Department, Government of Karnataka",
+      "summary": "₹50,000 incentive for Scheduled Caste couples who choose a simple marriage ceremony.",
+      "tags": [
+        "sc-st",
+        "financial-support"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/iftsm"
+    },
+    {
+      "title": "Skill Upgradation Program Karnataka",
+      "ministry": "Government of Karnataka",
+      "summary": "Fully sponsored advanced training and a stipend for artisans in leather technology and footwear design.",
+      "tags": [
+        "skills",
+        "workers"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/supk"
+    },
+    {
+      "title": "Disability Pension and Ex-Gratia (K.B.O.C.W.W.B)",
+      "ministry": "BOCW Welfare Board, Department of Labour, Government of Karnataka",
+      "summary": "₹2,000 monthly pension and up to ₹2 lakh ex-gratia for registered construction workers who become disabled.",
+      "tags": [
+        "disability",
+        "workers"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/dpaexgkbocwwb"
+    },
+    {
+      "title": "Self Employment Scheme",
+      "ministry": "Government of Karnataka",
+      "summary": "Subsidy of a third of the unit cost, up to ₹1 lakh, for religious minorities starting small businesses.",
+      "tags": [
+        "entrepreneurs"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/ses"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "fetchedAt": "2026-12-18",
+  "jurisdiction": "lakshadweep",
+  "name": "Lakshadweep",
+  "liveCount": 9,
+  "countSource": "live",
+  "schemes": [
+    {
+      "title": "Union Territory of Lakshadweep Pension Scheme for Widows",
+      "ministry": "Social Welfare & Tribal Affairs Department, UT of Lakshadweep",
+      "summary": "Monthly pension of ₹1,500 for widows living in Lakshadweep.",
+      "tags": [
+        "women",
+        "financial-support"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/wspsl"
+    },
+    {
+      "title": "Special Jobs to PwDs - Clerical Assistant",
+      "ministry": "Department of Social Welfare & Tribal Affairs, UT of Lakshadweep",
+      "summary": "Clerical assistant jobs at ₹11,000 a month in island District Panchayat offices for persons with disabilities.",
+      "tags": [
+        "disability",
+        "workers"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/sjpwds"
+    },
+    {
+      "title": "Lakshadweep Scholarship Scheme",
+      "ministry": "Department of Education",
+      "summary": "Scholarships for Lakshadweep students in pre-degree, diploma, degree and higher courses.",
+      "tags": [
+        "students",
+        "education"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/lkdss"
+    },
+    {
+      "title": "Marriage Assistance to Person with Disability / BPL",
+      "ministry": "Social Welfare & Tribal Affairs Department, UT of Lakshadweep",
+      "summary": "₹30,000 marriage assistance for persons with disabilities from BPL families.",
+      "tags": [
+        "disability",
+        "bpl"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/mapdbpl"
+    },
+    {
+      "title": "Union Territory of Lakshadweep Pension Scheme for Abandoned Ladies/Destitute",
+      "ministry": "Social Welfare & Tribal Affairs Department, UT of Lakshadweep",
+      "summary": "Monthly pension of ₹1,500 for abandoned or destitute women.",
+      "tags": [
+        "women",
+        "bpl"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/aldspsl"
+    },
+    {
+      "title": "Union Territory of Lakshadweep Pension Scheme for Specially Abled Persons",
+      "ministry": "Social Welfare & Tribal Affairs Department, UT of Lakshadweep",
+      "summary": "Monthly pension of ₹1,500 for persons with disabilities.",
+      "tags": [
+        "disability",
+        "financial-support"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/sapsp"
+    },
+    {
+      "title": "Special Jobs to PwDs - Helper",
+      "ministry": "Department of Social Welfare & Tribal Affairs, UT of Lakshadweep",
+      "summary": "Temporary helper jobs in island District Panchayat offices for persons with disabilities.",
+      "tags": [
+        "disability",
+        "workers"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/pwdhelper"
+    },
+    {
+      "title": "Union Territory of Lakshadweep Pension Scheme for Old Age",
+      "ministry": "Social Welfare & Tribal Affairs Department, UT of Lakshadweep",
+      "summary": "Monthly pension of ₹1,500 for elderly residents.",
+      "tags": [
+        "senior-citizens",
+        "financial-support"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/oaspsl"
+    },
+    {
+      "title": "25% Capital Investment Subsidy Scheme",
+      "ministry": "UT of Lakshadweep",
+      "summary": "Subsidy of 25% of the cost of land, machinery and buildings for new small enterprises.",
+      "tags": [
+        "entrepreneurs"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/25-ciss"
+    },
+    {
+      "title": "Rythu Bima Scheme",
+      "ministry": "Government of Telangana",
+      "summary": "₹5 lakh insurance paid to a farmer's family if the farmer dies from any cause.",
+      "tags": [
+        "farmers",
+        "financial-support"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/rythu-bima",
+      "sourceJurisdiction": "telangana"
+    }
+  ]
+}

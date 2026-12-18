@@ -17,7 +17,7 @@ Deviations from `docs/spec.md` (the docx). Each entry: what, why, source.
 
 - [ ] Update Address fee (spec: Rs 75) and SLA (spec: up to 30 days) against uidai.gov.in
 - [ ] PoA document list against UIDAI's current supporting documents list
-- [ ] Tamil Nadu schemes: each of the 10 verified on myscheme; replacements listed here
+- [x] Tamil Nadu schemes: each of the 10 verified on myscheme; replacements listed in "P2 data decisions"
       (watch: "Innisai Karangal", "Uzhavar Santhai & Crop Insurance Assistance" is two things)
 
 ## P1 decisions (2026-12-18)
@@ -39,3 +39,32 @@ App Router pages always carry inline bootstrap scripts (`self.__next_f.push(...)
 3. **`script-src 'self' 'unsafe-inline'`** plus every other directive strict. Simplest; weaker against XSS. The site renders no user-supplied HTML and has no backend.
 
 Whatever is chosen, tesseract.js needs `'wasm-unsafe-eval'`, `worker-src 'self' blob:` and `connect-src 'self'` (all assets self-hosted).
+
+## P2 data decisions (2026-12-18)
+
+Counts were read live from myscheme.gov.in on 2026-12-18 (`countSource: "live"` in every file): total 5,272, State/UT 4,501, Central 771; Tamil Nadu 234, Kerala 81, Karnataka 56, Andhra Pradesh 55 (spec: 54), Telangana 22, Puducherry 272, Lakshadweep 9. Every scheme page was opened in a browser on the same day and its title matched.
+
+| Topic | Decision | Reason |
+|---|---|---|
+| Lakshadweep 10th card | Lakshadweep shows its 9 myScheme schemes plus "Rythu Bima Scheme" from Telangana, stored with `sourceJurisdiction: "telangana"` and labelled with its real state on the card. | myScheme lists only 9 Lakshadweep schemes; the spec wants 10 and forbids invented ones. User's choice. |
+| Gathering method | Counts and schemes were read from public pages in a normal browser. `scripts/fetch-schemes.ts` is kept, but myScheme returns 403 to headless Chromium. | No user-agent spoofing or private API use. |
+| Scheme text language | Titles and summaries are English only on every locale, marked `lang="en"`. | myScheme publishes in English; machine-translating scheme names would misstate official titles. |
+| Summaries | Written in our own words from each scheme's Details and Benefits sections. | Copyright, and the 2-line card limit. |
+| Ministry field | The department named on the scheme page; "Government of <State>" where the page names none. | Never guess a department. |
+
+Tamil Nadu (spec section 3.3) checked one by one on myScheme search:
+
+| Spec scheme | Result | Shown instead |
+|---|---|---|
+| Pudhumai Penn | Found as "Moovalur Ramamirtham Ammaiyar Higher Education Assurance Scheme" | (kept, myScheme title) |
+| Kalaignar Magalir Urimai Thittam | Not on myScheme | Amma Two Wheeler Scheme for Working Women |
+| CMCHIS | Found as "Chief Minister’s Comprehensive Health Insurance Scheme - Tamil Nadu" | (kept, myScheme title) |
+| Illam Thedi Kalvi | Not on myScheme | Pre-Matric Scholarship Scheme |
+| Makkalai Thedi Maruthuvam | Not on myScheme | Chief Minister’s Girl Child Protection Scheme-II |
+| Naan Mudhalvan | Not on myScheme | Msme Skill Training And Employment Scheme |
+| Innisai Karangal (road accidents) | Not on myScheme | Accident Relief Scheme |
+| Uzhavar Santhai & Crop Insurance | Not on myScheme (neither part) | Distribution of Certified Seeds-Oil Seeds |
+| Dr. Dharmambal Widow Remarriage | Found as "...Widow Remarriage Assistance Scheme-I" | (kept, myScheme title) |
+| Free Laptop Distribution | Not on myScheme | Unemployed Youth Employment Generation Programme |
+
+**Impact on acceptance item 1:** PROMPT.md expects landing search to find "Naan Mudhalvan", but it is not on myScheme and cannot be shown without inventing it. P6 needs a decision: change that test term (for example to "Pudhumai Penn" via the scheme's alias, or "Moovalur").

@@ -1,0 +1,113 @@
+{
+  "fetchedAt": "2026-12-18",
+  "jurisdiction": "kerala",
+  "name": "Kerala",
+  "liveCount": 81,
+  "countSource": "live",
+  "schemes": [
+    {
+      "title": "Cancer Suraksha Scheme",
+      "ministry": "Government of Kerala",
+      "summary": "Free cancer treatment in government hospitals for children under 18 from poor families.",
+      "tags": [
+        "health",
+        "children",
+        "bpl"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/css"
+    },
+    {
+      "title": "Scholarship For Differently Abled Students",
+      "ministry": "Department of Social Justice, Government of Kerala",
+      "summary": "Scholarships for school and college students with 40% or more disability.",
+      "tags": [
+        "disability",
+        "students"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/sdas"
+    },
+    {
+      "title": "Matru Jyothi - Financial Assistance For PwD Mothers",
+      "ministry": "Department of Social Justice, Government of Kerala",
+      "summary": "₹2,000 a month for mothers with disabilities until their child turns two.",
+      "tags": [
+        "women",
+        "disability",
+        "children"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/mj-fapm"
+    },
+    {
+      "title": "Imbichi Bawa Housing Renovation Scheme",
+      "ministry": "Minority Welfare Department, Government of Kerala",
+      "summary": "₹50,000 grant to repair the homes of widowed, divorced or abandoned women from minority communities.",
+      "tags": [
+        "housing",
+        "women"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/ibhrs"
+    },
+    {
+      "title": "Biotechnology Young Entrepreneur Award",
+      "ministry": "Kerala Biotechnology Commission",
+      "summary": "Cash awards of up to ₹1 lakh for biotechnology students whose ideas could become businesses.",
+      "tags": [
+        "students",
+        "entrepreneurs",
+        "youth"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/byea"
+    },
+    {
+      "title": "Scholarship For Transgender Students",
+      "ministry": "Social Justice Department, Government of Kerala",
+      "summary": "Scholarships for transgender students from Class 7 onwards.",
+      "tags": [
+        "students",
+        "education"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/sts"
+    },
+    {
+      "title": "Educational Assistance To Children Of Prisoners",
+      "ministry": "Department of Social Justice, Government of Kerala",
+      "summary": "Help with food, clothing and study costs for children whose parent is in prison.",
+      "tags": [
+        "children",
+        "education"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/eacp"
+    },
+    {
+      "title": "Snehayanam Scheme For Mothers Of Persons With Special Needs",
+      "ministry": "Department of Social Justice, Government of Kerala",
+      "summary": "Free electric auto rickshaws that give a livelihood to mothers of persons with disabilities.",
+      "tags": [
+        "women",
+        "disability",
+        "bpl"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/ssmpsn"
+    },
+    {
+      "title": "Advocate Grant",
+      "ministry": "Backward Classes Development Department, Government of Kerala",
+      "summary": "₹12,000 a year to help newly enrolled law graduates from backward classes start their practice.",
+      "tags": [
+        "youth",
+        "workers"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/ag"
+    },
+    {
+      "title": "Tool Kit Grant for Traditional Handicrafts Experts",
+      "ministry": "Government of Kerala",
+      "summary": "Training, stipend and a tool kit worth up to ₹25,000 for OBC artisans in traditional crafts.",
+      "tags": [
+        "workers",
+        "skills"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/tkgthe"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "fetchedAt": "2026-12-18",
+  "jurisdiction": "tamil-nadu",
+  "name": "Tamil Nadu",
+  "liveCount": 234,
+  "countSource": "live",
+  "schemes": [
+    {
+      "title": "Moovalur Ramamirtham Ammaiyar Higher Education Assurance Scheme",
+      "ministry": "Department of Social Welfare and Women Empowerment, Government of Tamil Nadu",
+      "summary": "₹1,000 a month until graduation for girls who studied Classes 6 to 12 in government schools and go on to higher education.",
+      "tags": [
+        "women",
+        "students",
+        "education"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/pudhumai-penn-scheme"
+    },
+    {
+      "title": "Chief Minister’s Comprehensive Health Insurance Scheme - Tamil Nadu",
+      "ministry": "Government of Tamil Nadu",
+      "summary": "Cashless hospital treatment worth up to ₹5 lakh a year for families with an annual income below ₹1.2 lakh.",
+      "tags": [
+        "health",
+        "bpl"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/cmchis-tn"
+    },
+    {
+      "title": "Dr. Dharmambal Ammaiyar Ninaivu Widow Remarriage Assistance Scheme-I",
+      "ministry": "Social Welfare and Women Empowerment Department, Government of Tamil Nadu",
+      "summary": "₹25,000 and an 8 gram gold coin to help widows who remarry start their new life.",
+      "tags": [
+        "women",
+        "financial-support"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/ddanwrasi"
+    },
+    {
+      "title": "Amma Two Wheeler Scheme for Working Women",
+      "ministry": "Department of Social Welfare and Women Empowerment, Government of Tamil Nadu",
+      "summary": "Subsidy that helps working women buy a two-wheeler, with a share reserved for SC and ST women.",
+      "tags": [
+        "women",
+        "workers"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/atwsfww"
+    },
+    {
+      "title": "Unemployed Youth Employment Generation Programme",
+      "ministry": "Micro, Small and Medium Enterprises Department, Government of Tamil Nadu",
+      "summary": "State subsidy of 25% of the project cost, up to ₹2.5 lakh, for unemployed youth starting a business.",
+      "tags": [
+        "youth",
+        "entrepreneurs"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/uyegp"
+    },
+    {
+      "title": "Accident Relief Scheme",
+      "ministry": "Social Welfare and Nutritious Meal Programme Department, Government of Tamil Nadu",
+      "summary": "₹20,000 to the heirs of a BPL household member who dies in an accident, and ₹5,000 to ₹15,000 for injuries.",
+      "tags": [
+        "bpl",
+        "financial-support"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/ars"
+    },
+    {
+      "title": "Distribution of Certified Seeds-Oil Seeds",
+      "ministry": "Agriculture-Farmers Welfare Department, Government of Tamil Nadu",
+      "summary": "Pays half the cost of certified oil seeds, up to ₹1,200 per quintal, so farmers can use quality seed.",
+      "tags": [
+        "farmers"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/docsos"
+    },
+    {
+      "title": "Msme Skill Training And Employment Scheme",
+      "ministry": "Department of Micro, Small and Medium Enterprises, Government of Tamil Nadu",
+      "summary": "Training subsidy of up to ₹2,000 a month per trainee for six months, with NSDC certificates.",
+      "tags": [
+        "skills",
+        "youth",
+        "workers"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/msme-stes"
+    },
+    {
+      "title": "Pre-Matric Scholarship Scheme",
+      "ministry": "Backward Classes, Most Backward Classes and Minorities Welfare Department, Government of Tamil Nadu",
+      "summary": "Tuition and exam fee support for BC, MBC and DNC students in Classes 6 to 10.",
+      "tags": [
+        "students",
+        "education"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/pmsp"
+    },
+    {
+      "title": "Chief Minister’s Girl Child Protection Scheme-II",
+      "ministry": "Social Welfare and Women Empowerment Department, Government of Tamil Nadu",
+      "summary": "A ₹25,000 fixed deposit for each of two girl children in poor families, plus a yearly incentive from year six.",
+      "tags": [
+        "children",
+        "women",
+        "bpl"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/cmgcpsii"
+    }
+  ]
+}

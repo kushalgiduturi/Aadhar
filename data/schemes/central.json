@@ -1,0 +1,110 @@
+{
+  "fetchedAt": "2026-12-18",
+  "jurisdiction": "central",
+  "name": "Central",
+  "liveCount": 771,
+  "countSource": "live",
+  "schemes": [
+    {
+      "title": "Pradhan Mantri Suraksha Bima Yojana",
+      "ministry": "Ministry Of Finance",
+      "summary": "Accident insurance for ₹20 a year, paying ₹2 lakh on accidental death or total disability.",
+      "tags": [
+        "financial-support",
+        "workers"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/pmsby"
+    },
+    {
+      "title": "Stand-Up India",
+      "ministry": "Ministry Of Finance",
+      "summary": "Bank loans from ₹10 lakh to ₹1 crore for SC, ST and women entrepreneurs starting a new enterprise.",
+      "tags": [
+        "entrepreneurs",
+        "women",
+        "sc-st"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/sui"
+    },
+    {
+      "title": "Indira Gandhi National Disability Pension Scheme",
+      "ministry": "Ministry Of Rural Development",
+      "summary": "Monthly pension for BPL persons with disabilities from age 18, with a higher amount for older beneficiaries.",
+      "tags": [
+        "disability",
+        "bpl"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/igndps"
+    },
+    {
+      "title": "Post Graduate Indira Gandhi Scholarship For Single Girl Child",
+      "ministry": "Ministry of Education",
+      "summary": "₹36,200 a year for two years for a single girl child studying a postgraduate course.",
+      "tags": [
+        "women",
+        "students"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/pg-igssgc"
+    },
+    {
+      "title": "Pradhan Mantri Uchchatar Shiksha Protsahan (PM-USP) Central Sector Scheme of Scholarship for College and University students",
+      "ministry": "Ministry of Education",
+      "summary": "Merit scholarship of ₹12,000 a year at graduation level, rising for postgraduate study.",
+      "tags": [
+        "students",
+        "education"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/csss-cus"
+    },
+    {
+      "title": "Post-Graduate Scholarships for Professional Courses for SC/ST Candidates",
+      "ministry": "Ministry of Education",
+      "summary": "Scholarships for SC and ST students for the full length of a professional postgraduate course.",
+      "tags": [
+        "sc-st",
+        "students"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/pgspcscstc"
+    },
+    {
+      "title": "Pradhan Mantri Virasat ka Samvardhan",
+      "ministry": "Ministry of Minority Affairs",
+      "summary": "Skill training, education support and entrepreneurship help for minority communities.",
+      "tags": [
+        "skills",
+        "youth",
+        "education"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/pm-vikas"
+    },
+    {
+      "title": "NITI Internship Scheme",
+      "ministry": "NITI Aayog",
+      "summary": "Internships at NITI Aayog for undergraduate, graduate and postgraduate students and research scholars.",
+      "tags": [
+        "students",
+        "youth"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/niti-i"
+    },
+    {
+      "title": "Financial Assistance as Interest Subsidy on Home Loan",
+      "ministry": "Kendriya Sainik Board, Department of Ex-Servicemen Welfare",
+      "summary": "Half the interest on up to ₹1 lakh of a home loan for eligible ex-servicemen.",
+      "tags": [
+        "housing",
+        "disability"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/faishl"
+    },
+    {
+      "title": "Coffee Development Programme in North Eastern Region: Expansion of Coffee",
+      "ministry": "Ministry Of Commerce And Industry",
+      "summary": "50% subsidy, ₹50,000 per hectare, for growers expanding coffee in the North Eastern Region.",
+      "tags": [
+        "farmers"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/cdpnerec"
+    }
+  ]
+}

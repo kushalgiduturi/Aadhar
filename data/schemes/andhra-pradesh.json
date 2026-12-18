@@ -1,0 +1,108 @@
+{
+  "fetchedAt": "2026-12-18",
+  "jurisdiction": "andhra-pradesh",
+  "name": "Andhra Pradesh",
+  "liveCount": 55,
+  "countSource": "live",
+  "schemes": [
+    {
+      "title": "INDIRAMMA Old Age Pension (Rural)",
+      "ministry": "Department of Rural Development, Government of Andhra Pradesh",
+      "summary": "Monthly pension for elderly men and women in rural Andhra Pradesh, paid through the village panchayat.",
+      "tags": [
+        "senior-citizens",
+        "financial-support"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/ioap"
+    },
+    {
+      "title": "INDIRAMMA Widow Pension (Rural)",
+      "ministry": "Department of Rural Development, Government of Andhra Pradesh",
+      "summary": "Monthly pension for widows in rural Andhra Pradesh, paid through the village panchayat.",
+      "tags": [
+        "women",
+        "financial-support"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/iwp-andhra"
+    },
+    {
+      "title": "INDIRAMMA Disabled Pension (Rural)",
+      "ministry": "Department of Rural Development, Government of Andhra Pradesh",
+      "summary": "Monthly pension for rural residents aged 18 and above who live with a disability.",
+      "tags": [
+        "disability",
+        "bpl"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/idp-andhra"
+    },
+    {
+      "title": "Bharati Scheme for Education - Intermediate or Equivalent",
+      "ministry": "Andhra Pradesh Brahmin Welfare Corporation",
+      "summary": "₹10,000 to help Brahmin students continue intermediate, ITI, polytechnic or similar courses.",
+      "tags": [
+        "students",
+        "education"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/bse-ie"
+    },
+    {
+      "title": "Sanction of Motorized Three Wheeler to Orthopedically Challenged",
+      "ministry": "A.P. Differently Abled & Senior Citizens Assistance Corporation",
+      "summary": "Adapted motorised three-wheelers for people with orthopaedic disabilities, for work and mobility.",
+      "tags": [
+        "disability"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/smtwoc"
+    },
+    {
+      "title": "Vocational Training to the Dependents",
+      "ministry": "A.P. Building & Other Construction Workers Welfare Board",
+      "summary": "Free residential, placement-linked skill training for dependents of registered construction workers.",
+      "tags": [
+        "skills",
+        "workers",
+        "youth"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/vtd"
+    },
+    {
+      "title": "Scheme to Provide Relief in Case of Death or Disability of Registered Building Workers",
+      "ministry": "A.P. Building & Other Construction Workers Welfare Board, Labour Department",
+      "summary": "₹5 lakh on accidental death or permanent disability, and ₹60,000 on natural death, for registered building workers.",
+      "tags": [
+        "workers",
+        "disability",
+        "financial-support"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/sprcddrbw"
+    },
+    {
+      "title": "15 Days Skill Up-gradation Training",
+      "ministry": "A.P. Building and Other Construction Workers Welfare Board",
+      "summary": "Short skill, safety and hygiene training for construction workers, with a ₹7,000 stipend and tool kit.",
+      "tags": [
+        "skills",
+        "workers"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/15dsugt"
+    },
+    {
+      "title": "40% Subsidy On Hank Yarn, Dyes & Chemicals Scheme",
+      "ministry": "Department of Handlooms & Textiles, Government of Andhra Pradesh",
+      "summary": "40% subsidy for handloom weavers buying hank yarn, dyes and chemicals from NHDC and APCO.",
+      "tags": [
+        "workers"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/40shydcs"
+    },
+    {
+      "title": "Chanakya Scheme for Swayam Upadhi",
+      "ministry": "Andhra Pradesh Brahmin Welfare Corporation",
+      "summary": "One-time grant of up to ₹2 lakh, capped at half the project cost, for Brahmin entrepreneurs.",
+      "tags": [
+        "entrepreneurs"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/cssu"
+    }
+  ]
+}

@@ -40,5 +40,26 @@
     "heading": "Page not found",
     "body": "The page you are looking for does not exist or has moved.",
     "backHome": "Back to home"
+  },
+  "schemes": {
+    "tags": {
+      "students": "Students",
+      "women": "Women",
+      "farmers": "Farmers",
+      "bpl": "BPL families",
+      "youth": "Youth",
+      "senior-citizens": "Senior citizens",
+      "disability": "Persons with disabilities",
+      "health": "Health",
+      "education": "Education",
+      "skills": "Skills",
+      "financial-support": "Financial support",
+      "housing": "Housing",
+      "entrepreneurs": "Entrepreneurs",
+      "sc-st": "SC / ST",
+      "fishers": "Fishers",
+      "workers": "Workers",
+      "children": "Children"
+    }
   }
 }

@@ -46,3 +46,6 @@ next-env.d.ts
 /blob-report/
 /.superpowers/
 *.log
+
+# fetch-schemes scratch output
+scripts/.out/

@@ -40,5 +40,26 @@
     "heading": "पृष्ठ नहीं मिला",
     "body": "आप जो पृष्ठ खोज रहे हैं वह मौजूद नहीं है या स्थानांतरित हो गया है।",
     "backHome": "होम पर वापस जाएँ"
+  },
+  "schemes": {
+    "tags": {
+      "students": "छात्र",
+      "women": "महिलाएँ",
+      "farmers": "किसान",
+      "bpl": "बीपीएल परिवार",
+      "youth": "युवा",
+      "senior-citizens": "वरिष्ठ नागरिक",
+      "disability": "दिव्यांगजन",
+      "health": "स्वास्थ्य",
+      "education": "शिक्षा",
+      "skills": "कौशल",
+      "financial-support": "आर्थिक सहायता",
+      "housing": "आवास",
+      "entrepreneurs": "उद्यमी",
+      "sc-st": "अनुसूचित जाति / जनजाति",
+      "fishers": "मछुआरे",
+      "workers": "श्रमिक",
+      "children": "बच्चे"
+    }
   }
 }

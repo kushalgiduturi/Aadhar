@@ -1,0 +1,110 @@
+{
+  "fetchedAt": "2026-12-18",
+  "jurisdiction": "telangana",
+  "name": "Telangana",
+  "liveCount": 22,
+  "countSource": "live",
+  "schemes": [
+    {
+      "title": "Rythu Bima Scheme",
+      "ministry": "Government of Telangana",
+      "summary": "₹5 lakh insurance paid to a farmer's family if the farmer dies from any cause.",
+      "tags": [
+        "farmers",
+        "financial-support"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/rythu-bima"
+    },
+    {
+      "title": "Kalyana Lakshmi Pathakam",
+      "ministry": "Backward Classes Welfare Department, Government of Telangana",
+      "summary": "One-time ₹1,00,116 marriage assistance for girls from SC, ST, BC and minority families.",
+      "tags": [
+        "women",
+        "sc-st",
+        "bpl"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/klp"
+    },
+    {
+      "title": "Shaadi Mubarak Scheme",
+      "ministry": "Government of Telangana",
+      "summary": "One-time ₹1,00,116 at marriage for girls from poor minority families, to discourage child marriage.",
+      "tags": [
+        "women",
+        "bpl"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/sms"
+    },
+    {
+      "title": "KCR Nutrition Kit",
+      "ministry": "Government of Telangana",
+      "summary": "Nutrition kits for pregnant women to reduce anaemia and raise haemoglobin levels.",
+      "tags": [
+        "women",
+        "health"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/kcr-nutrition-kit"
+    },
+    {
+      "title": "Chief Minister's Overseas Scholarship Scheme for Minorities",
+      "ministry": "Minorities Welfare Department, Government of Telangana",
+      "summary": "Fee support, paid in two instalments, for minority students admitted to universities abroad.",
+      "tags": [
+        "students",
+        "education"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/cmossm"
+    },
+    {
+      "title": "Mahatma Jyothiba Phule Overseas Vidya Nidhi for BC and EBC Students",
+      "ministry": "Backward Classes Welfare Department, Government of Telangana",
+      "summary": "Overseas study support for meritorious Backward Class and economically backward students.",
+      "tags": [
+        "students",
+        "education"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/mjpovnbcebcs"
+    },
+    {
+      "title": "Maternity Benefit Scheme - Telangana",
+      "ministry": "Telangana Building and Other Construction Workers Welfare Board",
+      "summary": "₹30,000 per delivery, for up to two deliveries, for registered women construction workers.",
+      "tags": [
+        "women",
+        "workers",
+        "health"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/mbs-t"
+    },
+    {
+      "title": "Feed The Seed",
+      "ministry": "Government of Telangana",
+      "summary": "Helps farmers get high-quality seed through the state's seed village programme.",
+      "tags": [
+        "farmers"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/feed-the-seed"
+    },
+    {
+      "title": "Hospitalisation Relief Scheme",
+      "ministry": "Telangana Building & Other Construction Workers Welfare Board",
+      "summary": "₹300 a day, up to ₹4,500 a month, for registered construction workers admitted to hospital.",
+      "tags": [
+        "workers",
+        "health"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/hrs"
+    },
+    {
+      "title": "Skill Development Training - 90 Days Skill Development Training Programme in Curtain & Garment Stitching",
+      "ministry": "Telangana Building & Other Construction Workers Welfare Board",
+      "summary": "Three months of curtain and garment stitching training, with a sewing machine for each trainee.",
+      "tags": [
+        "skills",
+        "workers"
+      ],
+      "url": "https://www.myscheme.gov.in/schemes/sdt-90dsdtpcgs"
+    }
+  ]
+}
