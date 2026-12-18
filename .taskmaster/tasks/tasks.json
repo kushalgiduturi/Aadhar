@@ -89,13 +89,13 @@
         "details": "/schemes metric banner + segmented toggle + 7 state cards; /schemes/state/[slug]; /schemes/central; tag filter chips",
         "testStrategy": "",
         "priority": "high",
-        "status": "in-progress",
+        "status": "done",
         "dependencies": [
           "4",
           "6"
         ],
         "subtasks": [],
-        "updatedAt": "2026-12-18T03:55:19.489Z"
+        "updatedAt": "2026-12-18T04:01:59.154Z"
       },
       {
         "id": "8",
@@ -273,9 +273,9 @@
     ],
     "metadata": {
       "version": "1.0.0",
-      "lastModified": "2026-12-18T03:55:19.490Z",
+      "lastModified": "2026-12-18T04:01:59.155Z",
       "taskCount": 20,
-      "completedCount": 6,
+      "completedCount": 7,
       "tags": [
         "master"
       ]
