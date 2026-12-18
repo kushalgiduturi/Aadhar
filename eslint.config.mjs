@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Copied third-party assets (scripts/copy-vendor-assets.mjs), git-ignored.
+    "public/vendor/**",
   ]),
 ]);
 

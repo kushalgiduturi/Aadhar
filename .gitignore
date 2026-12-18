@@ -49,3 +49,6 @@ next-env.d.ts
 
 # fetch-schemes scratch output
 scripts/.out/
+
+# self-hosted pdf.js and tesseract assets (scripts/copy-vendor-assets.mjs)
+/public/vendor/
